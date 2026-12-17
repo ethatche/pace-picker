@@ -4092,6 +4092,15 @@
           "spotifyId": "7dn3TaRmwPjeGghO23LB0H"
         },
         {
+          "title": "'Till I Collapse (feat. Nate Dogg)",
+          "artist": "Eminem",
+          "bpm": 171,
+          "explicit": true,
+          "classic": false,
+          "position": 17,
+          "spotifyId": "4xkOaSrkexMciUUogZKVTS"
+        },
+        {
           "title": "Hell At Night",
           "artist": "BigXthaPlug & Ella Langley",
           "bpm": 150,
@@ -4810,15 +4819,6 @@
           "classic": true,
           "position": null,
           "spotifyId": "1a3xfVZyJnlKn4t65ccBbp"
-        },
-        {
-          "title": "Till I Collapse",
-          "artist": "Eminem",
-          "bpm": 171,
-          "explicit": true,
-          "classic": true,
-          "position": null,
-          "spotifyId": "4xkOaSrkexMciUUogZKVTS"
         },
         {
           "title": "99 Problems",

@@ -587,7 +587,7 @@ intervalSettings.addEventListener("input", showTotalTime);
 startButton.addEventListener("click", startSession);
 pauseButton.addEventListener("click", togglePause);
 skipButton.addEventListener("click", skipInterval);
-stopButton.addEventListener("click", () => endSession("Workout stopped"));
+stopButton.addEventListener("click", () => endSession("Workout finished"));
 
 // ---------- Getting ready ----------
 

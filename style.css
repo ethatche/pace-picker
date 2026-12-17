@@ -7,12 +7,215 @@
   display: none !important;
 }
 
+/* ---------- Themes ----------
+   Each theme is a set of colour variables. The rest of this file only uses the
+   variables, so a theme can't miss a spot. theme.js puts the chosen theme's name
+   on the <html> tag, for example data-theme="night-track".
+
+   --page       Solid colour under the background pattern
+   --backdrop   The background itself: colour, gradient or pattern
+   --pace, --picker, --tagline   The heading, which sits on the background
+   --panel, --panel-border       The boxes everything else sits in
+   --text, --muted               Main and secondary text on panels
+   --field, --field-border       Menus, number boxes and plain buttons
+   --accent, --on-accent         Main buttons, slider, chosen song, work intervals,
+                                 and the text on top of them
+   --selected                    Background of the chosen song
+   --link                        Links on panels
+
+   The equalizer, heartbeat and wave pictures are small SVG drawings written
+   straight into the CSS, so there are no image files to load. */
+
+/* Midnight equalizer, the default */
+:root {
+  color-scheme: dark; /* Tells the browser to draw its own menus and scrollbars dark. */
+  --page: #0f1424;
+  --backdrop:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='336' height='160'%3E%3Cg fill-opacity='.35'%3E%3Crect x='4' y='112' width='20' height='48' fill='%2322D3EE'/%3E%3Crect x='32' y='56' width='20' height='104' fill='%2322D3EE'/%3E%3Crect x='60' y='88' width='20' height='72' fill='%2322D3EE'/%3E%3Crect x='88' y='16' width='20' height='144' fill='%23A3E635'/%3E%3Crect x='116' y='72' width='20' height='88' fill='%2322D3EE'/%3E%3Crect x='144' y='40' width='20' height='120' fill='%23A3E635'/%3E%3Crect x='172' y='104' width='20' height='56' fill='%2322D3EE'/%3E%3Crect x='200' y='24' width='20' height='136' fill='%23A3E635'/%3E%3Crect x='228' y='80' width='20' height='80' fill='%2322D3EE'/%3E%3Crect x='256' y='48' width='20' height='112' fill='%2322D3EE'/%3E%3Crect x='284' y='96' width='20' height='64' fill='%23A3E635'/%3E%3Crect x='312' y='64' width='20' height='96' fill='%2322D3EE'/%3E%3C/g%3E%3C/svg%3E")
+      left bottom / 336px 160px repeat-x,
+    #0f1424;
+  --pace: #22d3ee;
+  --picker: #ffffff;
+  --tagline: #c9d1e3;
+  --panel: #1a2135;
+  --panel-border: #2b3550;
+  --text: #eef2fa;
+  --muted: #aeb8cf;
+  --field: #121a2c;
+  --field-border: #3a4868;
+  --accent: #22d3ee;
+  --on-accent: #0f1424;
+  --selected: #22304a;
+  --link: #22d3ee;
+}
+
+[data-theme="night-track"] {
+  --page: #121829;
+  /* Thin diagonal lines, like the lanes of a running track. */
+  --backdrop: repeating-linear-gradient(115deg, #121829 0 38px, #1a2238 38px 40px);
+  --pace: #c6f432;
+  --picker: #ffffff;
+  --tagline: #c9d1e3;
+  --panel: #1e2740;
+  --panel-border: #2e3a57;
+  --text: #eef2fa;
+  --muted: #aeb8cf;
+  --field: #172036;
+  --field-border: #3a4868;
+  --accent: #c6f432;
+  --on-accent: #121829;
+  --selected: #2a3550;
+  --link: #c6f432;
+}
+
+[data-theme="purple-equalizer"] {
+  --page: #1e1a4a;
+  --backdrop:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='336' height='160'%3E%3Cg fill='%23F472B6' fill-opacity='.35'%3E%3Crect x='4' y='112' width='20' height='48'/%3E%3Crect x='32' y='56' width='20' height='104'/%3E%3Crect x='60' y='88' width='20' height='72'/%3E%3Crect x='88' y='16' width='20' height='144'/%3E%3Crect x='116' y='72' width='20' height='88'/%3E%3Crect x='144' y='40' width='20' height='120'/%3E%3Crect x='172' y='104' width='20' height='56'/%3E%3Crect x='200' y='24' width='20' height='136'/%3E%3Crect x='228' y='80' width='20' height='80'/%3E%3Crect x='256' y='48' width='20' height='112'/%3E%3Crect x='284' y='96' width='20' height='64'/%3E%3Crect x='312' y='64' width='20' height='96'/%3E%3C/g%3E%3C/svg%3E")
+      left bottom / 336px 160px repeat-x,
+    linear-gradient(180deg, #1e1a4a 0%, #2e2470 100%);
+  --pace: #f472b6;
+  --picker: #ffffff;
+  --tagline: #d9d4f7;
+  --panel: #2a2363;
+  --panel-border: #433a8c;
+  --text: #f3f1ff;
+  --muted: #c9c3f0;
+  --field: #231d55;
+  --field-border: #4b4296;
+  --accent: #f472b6;
+  --on-accent: #1e1a4a;
+  --selected: #3a3080;
+  --link: #f9a8d4;
+}
+
+[data-theme="heartbeat"] {
+  --page: #17131f;
+  /* A faint heart-rate line across the page. */
+  --backdrop:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='80'%3E%3Cpolyline fill='none' stroke='%23FB7185' stroke-opacity='.3' stroke-width='2' points='0,40 85,40 95,40 105,12 118,70 130,26 140,40 300,40'/%3E%3C/svg%3E")
+      left 10rem / 300px 80px repeat-x,
+    #17131f;
+  --pace: #fb7185;
+  --picker: #ffffff;
+  --tagline: #ddd2e8;
+  --panel: #231c2e;
+  --panel-border: #3a2f4a;
+  --text: #f5f0fa;
+  --muted: #c8bbd8;
+  --field: #1c1626;
+  --field-border: #46395a;
+  --accent: #fb7185;
+  --on-accent: #17131f;
+  --selected: #30263f;
+  --link: #fda4af;
+}
+
+[data-theme="stadium-lights"] {
+  --page: #151515;
+  /* Faint upright lines, like lanes seen from the stands. */
+  --backdrop: repeating-linear-gradient(90deg, #151515 0 46px, #262626 46px 48px);
+  --pace: #ff8a1f;
+  --picker: #ffffff;
+  --tagline: #d4d4d4;
+  --panel: #202020;
+  --panel-border: #333333;
+  --text: #f2f2f2;
+  --muted: #bdbdbd;
+  --field: #1a1a1a;
+  --field-border: #474747;
+  --accent: #ff8a1f;
+  --on-accent: #151515;
+  --selected: #2b2b2b;
+  --link: #ffa552;
+}
+
+[data-theme="deep-sound-waves"] {
+  --page: #0d2226;
+  --backdrop:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='140'%3E%3Cpath fill='%232DD4BF' fill-opacity='.3' d='M0,80 C100,20 200,140 300,80 C400,20 500,140 600,80 V140 H0 Z'/%3E%3Cpath fill='%23FBBF24' fill-opacity='.2' d='M0,110 C100,80 200,140 300,110 C400,80 500,140 600,110 V140 H0 Z'/%3E%3C/svg%3E")
+      left bottom / 600px 140px repeat-x,
+    #0d2226;
+  --pace: #fbbf24;
+  --picker: #ffffff;
+  --tagline: #c6e2e2;
+  --panel: #133136;
+  --panel-border: #1f4a50;
+  --text: #ecf7f7;
+  --muted: #b5d6d6;
+  --field: #0f282c;
+  --field-border: #2a5a61;
+  --accent: #fbbf24;
+  --on-accent: #0d2226;
+  --selected: #1a3e44;
+  --link: #fbbf24;
+}
+
+[data-theme="sunrise-run"] {
+  color-scheme: light;
+  --page: #b8341a;
+  /* Deep red-orange behind the heading, brightening to amber further down,
+     where everything sits on white panels. */
+  --backdrop: linear-gradient(180deg, #b8341a 0%, #c43c1f 22%, #ff8a4c 60%, #ffb347 100%);
+  --pace: #ffe08a;
+  --picker: #ffffff;
+  --tagline: #ffffff;
+  --panel: #ffffff;
+  --panel-border: #f5c4b3;
+  --text: #4a1b0c;
+  --muted: #7a3a22;
+  --field: #ffffff;
+  --field-border: #f0a88f;
+  --accent: #c2410c;
+  --on-accent: #ffffff;
+  --selected: #faece7;
+  --link: #b13a0b;
+}
+
+[data-theme="fresh-mint"] {
+  color-scheme: light;
+  --page: #e9f7f1;
+  /* Two soft circles in opposite corners. */
+  --backdrop:
+    radial-gradient(circle 14rem at 95% 4%, #9fe1cb 99%, transparent 100%),
+    radial-gradient(circle 20rem at 0% 100%, #c8eedf 99%, transparent 100%),
+    #e9f7f1;
+  --pace: #0f6e56;
+  --picker: #04342c;
+  --tagline: #2f5f55;
+  --panel: #ffffff;
+  --panel-border: #c8eedf;
+  --text: #04342c;
+  --muted: #2f5f55;
+  --field: #ffffff;
+  --field-border: #9fd5c2;
+  --accent: #0f6e56;
+  --on-accent: #ffffff;
+  --selected: #e1f5ee;
+  --link: #0f6e56;
+}
+
+/* ---------- Page ---------- */
+
+html {
+  background: var(--page);
+}
+
 body {
   margin: 0;
-  padding: 2rem 1.25rem;
-  background: #f3f5f9;
-  color: #1d2a44;
+  padding: 1.5rem 1.25rem 3rem;
+  color: var(--text);
   font-family: system-ui, sans-serif;
+}
+
+/* The background sits on its own layer that stays put while the page scrolls.
+   (background-attachment: fixed would be simpler, but phones ignore it.) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--backdrop);
 }
 
 main {
@@ -20,9 +223,47 @@ main {
   margin: 0 auto;
 }
 
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
 h1 {
   margin: 0;
-  font-size: 2.25rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pace {
+  color: var(--pace);
+}
+
+.picker {
+  color: var(--picker);
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  color: var(--tagline);
+}
+
+.theme-choice {
+  color: var(--tagline);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.theme-choice select {
+  display: block;
+  width: auto;
+  margin-top: 0.3rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.9rem;
 }
 
 h2 {
@@ -30,14 +271,26 @@ h2 {
   font-size: 1.1rem;
 }
 
-/* Settings */
+.panel,
+#session {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  background: var(--panel);
+}
 
-#settings {
+/* ---------- Settings ---------- */
+
+.settings-panel {
   max-width: 34rem;
 }
 
 .field {
   margin: 1rem 0;
+}
+
+.field:first-child {
+  margin-top: 0.25rem;
 }
 
 .field label {
@@ -46,30 +299,35 @@ h2 {
   font-weight: 600;
 }
 
+/* accent-color recolours the browser's own slider, checkboxes and radio buttons. */
+input {
+  accent-color: var(--accent);
+}
+
 #bpm {
   width: 100%;
-  accent-color: #2f5fd0;
 }
 
 #bpm-value {
   font-size: 2rem;
+  font-weight: 800;
 }
 
 select,
 input[type="number"] {
   width: 100%;
   padding: 0.7rem;
-  border: 2px solid #c3cbdb;
+  border: 2px solid var(--field-border);
   border-radius: 10px;
-  background: white;
-  color: inherit;
+  background: var(--field);
+  color: var(--text);
   font: inherit;
 }
 
 fieldset {
   margin: 1rem 0;
   padding: 0.75rem 1rem;
-  border: 2px solid #c3cbdb;
+  border: 2px solid var(--field-border);
   border-radius: 10px;
 }
 
@@ -90,25 +348,28 @@ legend {
   align-items: end;
 }
 
-/* Buttons */
+/* ---------- Buttons ---------- */
 
 button {
   padding: 0.9rem 1.25rem;
-  border: 2px solid #c3cbdb;
+  border: 2px solid var(--field-border);
   border-radius: 10px;
-  background: white;
-  color: inherit;
+  background: var(--field);
+  color: var(--text);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
 button:hover:enabled {
-  border-color: #2f5fd0;
+  border-color: var(--accent);
 }
 
-button:focus-visible {
-  outline: 3px solid #2f5fd0;
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -118,33 +379,32 @@ button:disabled {
 }
 
 .main-button {
-  border-color: #2f5fd0;
-  background: #2f5fd0;
-  color: white;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
 }
 
-/* Countdown. The word also says which interval it is, for anyone who can't tell
-   the colours apart. */
+/* ---------- Countdown ----------
+   The word also says which interval it is, for anyone who can't tell the
+   colours apart. */
 
 #session {
   margin: 1.5rem 0;
-  padding: 1.25rem;
-  border-radius: 10px;
-  background: #dfe5f0;
   text-align: center;
 }
 
+/* During work the whole box takes the accent colour, so it's obvious at a glance. */
 #session[data-phase="work"] {
-  background: #14653a;
-  color: white;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-#session button {
-  color: #1d2a44;
-}
-
-#session .main-button {
-  color: white;
+#session[data-phase="work"] .main-button {
+  border-color: var(--on-accent);
+  background: var(--on-accent);
+  color: var(--accent);
 }
 
 #session p {
@@ -158,13 +418,14 @@ button:disabled {
 
 #countdown {
   font-size: 6rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
   /* Makes every digit the same width, so the number doesn't jiggle. */
   font-variant-numeric: tabular-nums;
 }
 
-/* Player and song list: one above the other on phones, side by side when wide. */
+/* ---------- Player and song list ----------
+   One above the other on phones, side by side when wide. */
 
 #results {
   display: grid;
@@ -175,6 +436,7 @@ button:disabled {
 @media (min-width: 50rem) {
   #results {
     grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 
   #song-list {
@@ -201,19 +463,23 @@ button:disabled {
 
 /* script.js sets aria-current, which also tells screen readers what's chosen. */
 #song-list button[aria-current="true"] {
-  border-color: #2f5fd0;
-  background: #e3eafb;
+  border-color: var(--accent);
+  background: var(--selected);
 }
 
 #song-list .details {
-  color: #51607d;
+  color: var(--muted);
   font-size: 0.9rem;
   font-weight: 400;
 }
 
 .note,
 #status {
-  color: #51607d;
+  color: var(--muted);
+}
+
+#status {
+  margin-bottom: 0;
 }
 
 .note {
@@ -221,5 +487,5 @@ button:disabled {
 }
 
 a {
-  color: #2f5fd0;
+  color: var(--link);
 }

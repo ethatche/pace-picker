@@ -5,12 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pace Picker</title>
   <link rel="stylesheet" href="style.css">
+  <!-- Loads before the page is drawn, so a saved theme shows without a flash of the default. -->
+  <script src="theme.js"></script>
 </head>
 <body>
   <main>
-    <h1>Pace Picker</h1>
-    <p>Chart hits and classics that match your workout pace.</p>
+    <header class="top">
+      <div>
+        <h1><span class="pace">Pace</span> <span class="picker">Picker</span></h1>
+        <p class="tagline">Chart hits and classics that match your workout pace.</p>
+      </div>
+      <label class="theme-choice">
+        Theme
+        <!-- theme.js reads and saves this. Each value matches a theme in style.css. -->
+        <select id="theme">
+          <option value="midnight-equalizer">Midnight equalizer</option>
+          <option value="night-track">Night track</option>
+          <option value="purple-equalizer">Purple equalizer</option>
+          <option value="heartbeat">Heartbeat</option>
+          <option value="stadium-lights">Stadium lights</option>
+          <option value="deep-sound-waves">Deep sound waves</option>
+          <option value="sunrise-run">Sunrise run</option>
+          <option value="fresh-mint">Fresh mint</option>
+        </select>
+      </label>
+    </header>
 
+    <div class="panel settings-panel">
     <form id="settings">
       <div class="field">
         <label for="bpm">Beats per minute: <output id="bpm-value" for="bpm">160</output></label>
@@ -63,6 +84,7 @@
 
     <p id="status" role="status">Loading…</p>
     <button id="nearest" hidden></button>
+    </div>
 
     <section id="session" hidden>
       <p id="phase" role="status">Ready</p>
@@ -75,7 +97,7 @@
     </section>
 
     <section id="results" hidden>
-      <div>
+      <div class="panel">
         <!-- Spotify replaces this div with its own player. -->
         <div id="player"></div>
         <p class="note">
@@ -85,7 +107,7 @@
           in this browser, then refresh this page.
         </p>
       </div>
-      <div>
+      <div class="panel">
         <h2 id="results-heading"></h2>
         <ol id="song-list"></ol>
         <p id="updated" class="note"></p>

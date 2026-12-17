@@ -18,6 +18,7 @@ If `HANDOFF.md` exists, read it first: it says what was in progress.
 - Classics come from the hand-picked `classics.txt` and are mixed in with a "Classic" label.
 - If nothing matches, say so and offer the nearest BPM that has songs.
 - The list sits beside the player, or below it on phones.
+- **Themes:** eight, picked from a menu by the title and remembered per device (`theme.js`). The default is Midnight equalizer. The others are Night track, Purple equalizer, Heartbeat, Stadium lights, Deep sound waves, Sunrise run and Fresh mint. "Pace" takes the theme's accent colour. Each theme is a block of colour variables in `style.css`. Text must reach the usual contrast standard (4.5:1, or 3:1 for the big title) in every theme.
 - **Continuous Play:** the first result plays after Find songs is pressed, then each next one. The list repeats from the top.
 - **Interval Training:** each set is rest, then work, so a session starts with rest. Defaults: 30 s rest, 60 s work, 8 sets. Limits: 10 to 600 s in steps of 5, 1 to 50 sets. Rest is completely silent, with no beeps. A song resumes where it stopped and changes only when it ends. Clicking a song during rest lines it up for the next work interval. Buttons: Start, Pause, Skip, Stop. The page asks the device to keep its screen on while a session runs.
 - If a genre's update fails, keep its last good list. The page shows "Charts updated" with that genre's date.

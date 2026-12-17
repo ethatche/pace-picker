@@ -5,6 +5,9 @@ const SLOWEST_BPM = 80;
 const FASTEST_BPM = 200;
 const BPM_STEP = 5;
 const GET_READY_SECONDS = 5; // Silent countdown before the first work interval.
+// Work intervals up to this long start with a fresh song if the current one would
+// run out partway. Longer ones change song mid-interval anyway, so they skip the check.
+const FRESH_SONG_LIMIT_SECONDS = 90;
 
 // ---------- Parts of the page ----------
 
@@ -47,6 +50,7 @@ let wantMusic = false; // Should there be sound right now?
 let songReady = false; // Has Spotify finished loading the current song?
 let songStarted = false; // Has the current song begun playing?
 let songFinished = false;
+let songTimeLeft = null; // Milliseconds left in the current song, or null if unknown.
 
 // The running interval session, or null when there isn't one.
 let session = null;
@@ -173,6 +177,7 @@ function loadCurrentSong() {
   highlightCurrentSong();
   songReady = false;
   songStarted = false;
+  songTimeLeft = null;
   const uri = "spotify:track:" + results[currentIndex].spotifyId;
 
   if (player !== null) {
@@ -229,6 +234,9 @@ function stopMusic() {
 
 function handlePlaybackUpdate(event) {
   const { position, duration, isPaused } = event.data;
+  if (duration > 0) {
+    songTimeLeft = duration - position; // Spotify gives both in milliseconds.
+  }
 
   // Rests are silent, even if something starts the player during one.
   if (session !== null && !wantMusic && !isPaused && position < duration) {
@@ -315,6 +323,23 @@ function moveToNextInterval(startTime) {
   return true;
 }
 
+// Runs as each work interval begins. If the song would end before the interval
+// does, the next song starts from its beginning instead. A song that hasn't
+// started yet is kept, so the first song, and any song the visitor picked during
+// a rest, are never skipped.
+function startFreshSongIfTooShort() {
+  if (session.workLength > FRESH_SONG_LIMIT_SECONDS * 1000) {
+    return;
+  }
+  if (!songStarted || songTimeLeft === null) {
+    return;
+  }
+  if (songTimeLeft < session.workLength) {
+    currentIndex = (currentIndex + 1) % results.length;
+    loadCurrentSong(); // Silent until startMusic asks for it.
+  }
+}
+
 // Music during work. Silence, then three beeps before work, at other times.
 function matchSoundToPhase() {
   if (session.phase === "work") {
@@ -340,6 +365,9 @@ function updateSession() {
   }
 
   if (session.phase !== phaseBefore) {
+    if (session.phase === "work") {
+      startFreshSongIfTooShort();
+    }
     matchSoundToPhase();
   }
   showSession();
@@ -349,6 +377,10 @@ function skipInterval() {
   if (!moveToNextInterval(Date.now())) {
     endSession("Workout complete");
     return;
+  }
+  // Checked even while paused, so the right song is waiting when work resumes.
+  if (session.phase === "work") {
+    startFreshSongIfTooShort();
   }
   if (session.timeLeftWhenPaused === null) {
     matchSoundToPhase();

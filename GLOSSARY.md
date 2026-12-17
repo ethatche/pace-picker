@@ -37,11 +37,15 @@ The mode where Results play one after another without breaks.
 _Avoid_: Normal mode, radio
 
 **Interval Training**:
-The mode where a visitor alternates Rest Intervals and Work Intervals for a chosen number of Sets.
+The mode where a visitor alternates Work Intervals and Rest Intervals for a chosen number of Sets, after a Get-Ready Countdown.
 _Avoid_: Timer mode
 
+**Get-Ready Countdown**:
+Five silent seconds between pressing Start and the first Work Interval.
+_Avoid_: Warm-up, delay
+
 **Rest Interval**:
-A timed stretch with no music. Every Set begins with one.
+A timed stretch with no music. It follows the Work Interval in every Set but the last.
 _Avoid_: Break, pause
 
 **Work Interval**:
@@ -49,5 +53,5 @@ A timed stretch with music from the Results.
 _Avoid_: Round, rep
 
 **Set**:
-One Rest Interval followed by one Work Interval.
+One Work Interval followed by one Rest Interval. The last Set has no Rest Interval, because the workout ends.
 _Avoid_: Round, cycle

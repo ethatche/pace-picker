@@ -4,6 +4,7 @@ const MATCH_RANGE = 5; // How far a song's BPM can be from the chosen one.
 const SLOWEST_BPM = 80;
 const FASTEST_BPM = 200;
 const BPM_STEP = 5;
+const GET_READY_SECONDS = 5; // Silent countdown before the first work interval.
 
 // ---------- Parts of the page ----------
 
@@ -260,8 +261,11 @@ function isIntervalMode() {
 }
 
 function showTotalTime() {
-  const perSet = Number(restInput.value) + Number(workInput.value);
-  const totalSeconds = perSet * Number(setsInput.value);
+  const sets = Number(setsInput.value);
+  // The workout ends after the last work interval, so there's one rest fewer than sets.
+  const totalSeconds = GET_READY_SECONDS
+    + sets * Number(workInput.value)
+    + (sets - 1) * Number(restInput.value);
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
   totalTimeText.textContent = `Total time: ${minutes} min ${seconds} sec`;
@@ -277,8 +281,8 @@ function startSession() {
     workLength: Number(workInput.value) * 1000,
     totalSets: Number(setsInput.value),
     setNumber: 1,
-    phase: "rest",
-    phaseEndsAt: Date.now() + Number(restInput.value) * 1000,
+    phase: "ready", // Then "work" and "rest" in turn.
+    phaseEndsAt: Date.now() + GET_READY_SECONDS * 1000,
     timeLeftWhenPaused: null, // A number only while paused.
     timer: setInterval(updateSession, 200), // Run updateSession 5 times a second.
   };
@@ -290,19 +294,23 @@ function startSession() {
 
 // Moves to the interval that comes next, beginning at the given time.
 // Returns false if there isn't one, because the workout is over.
+// A set is work, then rest. The last set has no rest: the workout ends instead.
 function moveToNextInterval(startTime) {
-  if (session.phase === "rest") {
-    session.phase = "work";
-    session.phaseEndsAt = startTime + session.workLength;
-    return true;
-  }
-  if (session.setNumber < session.totalSets) {
-    session.setNumber += 1;
+  if (session.phase === "work") {
+    if (session.setNumber === session.totalSets) {
+      return false;
+    }
     session.phase = "rest";
     session.phaseEndsAt = startTime + session.restLength;
     return true;
   }
-  return false;
+  // After the countdown, or after a rest, comes work.
+  if (session.phase === "rest") {
+    session.setNumber += 1;
+  }
+  session.phase = "work";
+  session.phaseEndsAt = startTime + session.workLength;
+  return true;
 }
 
 function matchMusicToPhase() {
@@ -399,7 +407,9 @@ function showSession() {
 
   const paused = session.timeLeftWhenPaused !== null;
   const timeLeft = paused ? session.timeLeftWhenPaused : session.phaseEndsAt - Date.now();
-  const phaseName = session.phase === "rest" ? "Rest" : "Work";
+  // Like a Python dictionary: looks up the words to show for each phase.
+  const phaseNames = { ready: "Get ready", work: "Work", rest: "Rest" };
+  const phaseName = phaseNames[session.phase];
 
   sessionSection.dataset.phase = session.phase;
   setText(phaseText, paused ? phaseName + " (paused)" : phaseName);
@@ -409,7 +419,7 @@ function showSession() {
 
   // Say where Skip leads, so nobody ends the workout by surprise.
   const isLastInterval = session.phase === "work" && session.setNumber === session.totalSets;
-  const nextName = session.phase === "rest" ? "work" : "rest";
+  const nextName = session.phase === "work" ? "rest" : "work";
   setText(skipButton, isLastInterval ? "Skip to finish" : "Skip to " + nextName);
 }
 
@@ -474,7 +484,7 @@ function findAndPlay() {
   showResults();
   if (isIntervalMode()) {
     stopMusic();
-    statusText.textContent = "Press Start when you're ready. The first rest comes before the music.";
+    statusText.textContent = "Press Start when you're ready. The music starts after a 5-second countdown.";
   } else {
     wantMusic = true;
     statusText.textContent = "Here are your songs. If the music doesn't start, press play.";

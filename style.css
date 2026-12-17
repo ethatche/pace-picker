@@ -394,6 +394,11 @@ button:disabled {
   text-align: center;
 }
 
+/* The get-ready countdown hints at the accent colour that work is about to bring. */
+#session[data-phase="ready"] {
+  border-color: var(--accent);
+}
+
 /* During work the whole box takes the accent colour, so it's obvious at a glance. */
 #session[data-phase="work"] {
   border-color: var(--accent);

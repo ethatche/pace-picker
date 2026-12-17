@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pace Picker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Pace Picker</h1>
+    <p>Chart hits and classics that match your workout pace.</p>
+
+    <form id="settings">
+      <div class="field">
+        <label for="bpm">Beats per minute: <output id="bpm-value" for="bpm">160</output></label>
+        <input id="bpm" type="range" min="80" max="200" step="5" value="160">
+      </div>
+
+      <div class="field">
+        <label for="genre">Genre</label>
+        <!-- script.js fills this in from songs.json. -->
+        <select id="genre"></select>
+      </div>
+
+      <label class="check">
+        <input id="hide-explicit" type="checkbox"> Hide explicit songs
+      </label>
+
+      <fieldset>
+        <legend>Mode</legend>
+        <label class="check">
+          <input type="radio" name="mode" value="continuous" checked> Continuous play
+        </label>
+        <label class="check">
+          <input type="radio" name="mode" value="interval"> Interval training
+        </label>
+      </fieldset>
+
+      <!-- "disabled" also stops the browser checking these numbers while they're hidden. -->
+      <fieldset id="interval-settings" hidden disabled>
+        <legend>Intervals</legend>
+        <div class="interval-fields">
+          <div class="field">
+            <label for="rest-length">Rest interval (seconds)</label>
+            <input id="rest-length" type="number" min="10" max="600" step="5" value="30" required>
+          </div>
+          <div class="field">
+            <label for="work-length">Work interval (seconds)</label>
+            <input id="work-length" type="number" min="10" max="600" step="5" value="60" required>
+          </div>
+          <div class="field">
+            <label for="set-count">Sets</label>
+            <input id="set-count" type="number" min="1" max="50" step="1" value="8" required>
+          </div>
+        </div>
+        <p id="total-time"></p>
+      </fieldset>
+
+      <!-- Starts disabled because the songs and Spotify's script aren't loaded yet. -->
+      <button id="find" class="main-button" disabled>Find songs</button>
+    </form>
+
+    <p id="status" role="status">Loading…</p>
+    <button id="nearest" hidden></button>
+
+    <section id="session" hidden>
+      <p id="phase" role="status">Ready</p>
+      <p id="countdown"></p>
+      <p id="set-number"></p>
+      <button id="start" class="main-button">Start</button>
+      <button id="pause" hidden>Pause</button>
+      <button id="skip" hidden>Skip</button>
+      <button id="stop" hidden>Stop</button>
+    </section>
+
+    <section id="results" hidden>
+      <div>
+        <!-- Spotify replaces this div with its own player. -->
+        <div id="player"></div>
+        <p class="note">
+          Only hearing a preview?
+          <!-- target="_blank" opens a new tab, so this page stays open. -->
+          <a href="https://accounts.spotify.com/login" target="_blank" rel="noopener">Log into Spotify</a>
+          in this browser, then refresh this page.
+        </p>
+      </div>
+      <div>
+        <h2 id="results-heading"></h2>
+        <ol id="song-list"></ol>
+        <p id="updated" class="note"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Our script goes first: it defines the function Spotify's script calls. -->
+  <script src="script.js"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async
+          onerror="showSpotifyError()"></script>
+</body>
+</html>

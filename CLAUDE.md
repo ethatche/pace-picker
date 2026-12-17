@@ -1,0 +1,41 @@
+# Pace Picker
+
+A website, meant for the general public, for people exercising. Visitors choose a BPM and a genre, and it plays chart hits and classics that fit. Plain HTML, CSS and JavaScript, with no framework or build step. `GLOSSARY.md` defines the project's terms.
+
+It replaced an earlier Mood Picker, kept at the Git tag `mood-picker`.
+
+If `HANDOFF.md` exists, read it first: it says what was in progress.
+
+## Running it
+- Site: `py -m http.server 8124 --bind 127.0.0.1` in this folder, then http://localhost:8124/. `.claude/launch.json` has the same server as `pace-picker`. Opening `index.html` directly doesn't work, because the page has to fetch `songs.json`.
+- Song data: `py update_songs.py` rebuilds `songs.json`. Run only one copy at a time, and don't call ReccoBeats by other means meanwhile: two at once hit its rate limit. A first run takes most of an hour. Later runs reuse songs already in `songs.json`.
+- Git Bash doesn't find `py`. Use PowerShell, or `$LOCALAPPDATA/Programs/Python/Python313/python.exe`.
+
+## What was decided
+- BPM slider: 80 to 200, steps of 5, starting at 160. Genres: Pop, Dance, Rock, Country, Hip-Hop/Rap.
+- Direct matches first (within 5 BPM, closest first), then labelled half-time and double-time matches.
+- Songs with no known BPM are left out. Holiday songs stay in. Explicit songs are included and marked, with a checkbox to hide them.
+- Classics come from the hand-picked `classics.txt` and are mixed in with a "Classic" label.
+- If nothing matches, say so and offer the nearest BPM that has songs.
+- The list sits beside the player, or below it on phones.
+- **Continuous Play:** the first result plays after Find songs is pressed, then each next one. The list repeats from the top.
+- **Interval Training:** each set is rest, then work, so a session starts with rest. Defaults: 30 s rest, 60 s work, 8 sets. Limits: 10 to 600 s in steps of 5, 1 to 50 sets. Rest is completely silent, with no beeps. A song resumes where it stopped and changes only when it ends. Clicking a song during rest lines it up for the next work interval. Buttons: Start, Pause, Skip, Stop. The page asks the device to keep its screen on while a session runs.
+- If a genre's update fails, keep its last good list. The page shows "Charts updated" with that genre's date.
+- Planned: GitHub Pages hosts the site from a public repository, and GitHub Actions runs `update_songs.py` daily.
+
+## Data sources
+- **Charts: Apple's free feed** (no key). Without `explicit=true` it drops explicit songs, which leaves hip-hop with 17. It ranks purchases, not streams. No terms cover the feed itself. Apple's website terms forbid republishing its content without written consent. Its Search API terms allow promotional use only, beside a "buy on iTunes" badge. Using it on a public site is therefore unconfirmed.
+- **BPM and Spotify links: ReccoBeats** (free, no key, commercial use allowed). Title searches return at most 200 songs, so the program also filters by artist. That filter misses some artists, such as Sia and RAYE, so it falls back to title alone. Titles and artists under 3 characters are rejected. It lacks many 2026 releases. Its BPMs are sometimes half or double another source's.
+- **Ruled out:** Spotify for BPM (closed to new apps since November 2024), Deezer (needs approval, bars revenue, restricts how content is used), and Spotify login (a new app allows only its owner plus five added users).
+
+## Spotify's rules
+- Don't restyle, alter or cover the player.
+- Don't make it a game or trivia quiz without Spotify's approval.
+- Check the current terms before adding ads, charging money or adding AI features: https://developer.spotify.com/documentation/embeds/terms and https://developer.spotify.com/policy
+
+## What testing showed
+- Logged-out visitors get previews of about 30 seconds. Keep the login note visible to everyone, because the page can't tell who is logged in.
+- Some browsers block autoplay. Keep the "If the music doesn't start, press play" message.
+- The player sends "ready" after every song loads, so `play()` is called only once a song is ready.
+- Spotify documents no "song finished" event, but `playback_update` reveals it: `position` reaches `duration` while `isPaused` is still false. Full songs then send a second update, paused at 0, so move on only once per song.
+- Pausing, then resuming from a timer 15 seconds later, works without a click on desktop.

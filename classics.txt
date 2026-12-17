@@ -1,0 +1,295 @@
+# Well-known older songs to offer alongside the current charts.
+# One song per line, written as:  Title - Artist
+# Each song goes under its genre, and the genre names must match update_songs.py.
+# Lines starting with # are ignored.
+
+[Pop]
+Billie Jean - Michael Jackson
+Beat It - Michael Jackson
+Wake Me Up Before You Go-Go - Wham!
+Girls Just Want to Have Fun - Cyndi Lauper
+Like a Prayer - Madonna
+Material Girl - Madonna
+I Wanna Dance with Somebody (Who Loves Me) - Whitney Houston
+Footloose - Kenny Loggins
+Maniac - Michael Sembello
+Take On Me - a-ha
+Walking on Sunshine - Katrina & The Waves
+I'm So Excited - The Pointer Sisters
+Dancing Queen - ABBA
+Stayin' Alive - Bee Gees
+September - Earth, Wind & Fire
+Uptown Girl - Billy Joel
+Never Gonna Give You Up - Rick Astley
+Love Shack - The B-52's
+Man! I Feel Like a Woman! - Shania Twain
+Wannabe - Spice Girls
+...Baby One More Time - Britney Spears
+Toxic - Britney Spears
+Stronger - Britney Spears
+Bye Bye Bye - *NSYNC
+Everybody (Backstreet's Back) - Backstreet Boys
+Larger Than Life - Backstreet Boys
+Believe - Cher
+Livin' la Vida Loca - Ricky Martin
+Hips Don't Lie - Shakira
+Crazy in Love - Beyoncé
+Single Ladies (Put a Ring on It) - Beyoncé
+Since U Been Gone - Kelly Clarkson
+Stronger (What Doesn't Kill You) - Kelly Clarkson
+Umbrella - Rihanna
+Don't Stop the Music - Rihanna
+Poker Face - Lady Gaga
+Bad Romance - Lady Gaga
+Just Dance - Lady Gaga
+Firework - Katy Perry
+Roar - Katy Perry
+Raise Your Glass - P!nk
+So What - P!nk
+Shake It Off - Taylor Swift
+Blank Space - Taylor Swift
+Call Me Maybe - Carly Rae Jepsen
+Uptown Funk - Mark Ronson
+Happy - Pharrell Williams
+Can't Stop the Feeling! - Justin Timberlake
+Moves Like Jagger - Maroon 5
+Blinding Lights - The Weeknd
+I'm Still Standing - Elton John
+Proud Mary - Tina Turner
+Dance with Me Tonight - Olly Murs
+Girlfriend - Avril Lavigne
+Runaway Baby - Bruno Mars
+
+[Dance]
+One More Time - Daft Punk
+Around the World - Daft Punk
+Harder, Better, Faster, Stronger - Daft Punk
+Sandstorm - Darude
+Blue (Da Ba Dee) - Eiffel 65
+Better Off Alone - Alice Deejay
+Children - Robert Miles
+Rhythm Is a Dancer - SNAP!
+The Power - SNAP!
+What Is Love - Haddaway
+Rhythm of the Night - Corona
+Gonna Make You Sweat (Everybody Dance Now) - C&C Music Factory
+Pump Up the Jam - Technotronic
+Show Me Love - Robin S
+Be My Lover - La Bouche
+No Limit - 2 Unlimited
+Get Ready for This - 2 Unlimited
+Mr. Vain - Culture Beat
+Barbie Girl - Aqua
+Freed from Desire - Gala
+Heaven - DJ Sammy
+Everytime We Touch - Cascada
+Evacuate the Dancefloor - Cascada
+Castles in the Sky - Ian Van Dahl
+9 PM (Till I Come) - ATB
+Satisfaction - Benny Benassi
+Call on Me - Eric Prydz
+Pjanoo - Eric Prydz
+Praise You - Fatboy Slim
+The Rockafeller Skank - Fatboy Slim
+Firestarter - The Prodigy
+Block Rockin' Beats - The Chemical Brothers
+Hey Boy Hey Girl - The Chemical Brothers
+Blue Monday - New Order
+I Feel Love - Donna Summer
+Hot Stuff - Donna Summer
+Titanium - David Guetta
+When Love Takes Over - David Guetta
+Levels - Avicii
+Wake Me Up - Avicii
+Don't You Worry Child - Swedish House Mafia
+One - Swedish House Mafia
+Animals - Martin Garrix
+Clarity - Zedd
+Strobe - deadmau5
+Ghosts 'n' Stuff - deadmau5
+Feel So Close - Calvin Harris
+Summer - Calvin Harris
+Lean On - Major Lazer
+Party Rock Anthem - LMFAO
+Feel the Love - Rudimental
+Waiting All Night - Rudimental
+Nobody to Love - Sigma
+Changing - Sigma
+Hot Right Now - DJ Fresh
+Gold Dust - DJ Fresh
+Propane Nightmares - Pendulum
+Watercolour - Pendulum
+Witchcraft - Pendulum
+Tidal Wave - Sub Focus
+Strangers - Kenya Grace
+Afterglow - Wilkinson
+Come Alive - Netsky
+
+[Rock]
+Eye of the Tiger - Survivor
+Don't Stop Me Now - Queen
+We Will Rock You - Queen
+Another One Bites the Dust - Queen
+Don't Stop Believin' - Journey
+Livin' on a Prayer - Bon Jovi
+You Give Love a Bad Name - Bon Jovi
+Born to Run - Bruce Springsteen
+Dancing in the Dark - Bruce Springsteen
+Thunderstruck - AC/DC
+Back in Black - AC/DC
+Highway to Hell - AC/DC
+T.N.T. - AC/DC
+Welcome to the Jungle - Guns N' Roses
+Paradise City - Guns N' Roses
+Enter Sandman - Metallica
+Jump - Van Halen
+Panama - Van Halen
+Pour Some Sugar on Me - Def Leppard
+The Final Countdown - Europe
+We're Not Gonna Take It - Twisted Sister
+Born to Be Wild - Steppenwolf
+Fortunate Son - Creedence Clearwater Revival
+Bad Moon Rising - Creedence Clearwater Revival
+Paint It, Black - The Rolling Stones
+Start Me Up - The Rolling Stones
+Johnny B. Goode - Chuck Berry
+Blitzkrieg Bop - Ramones
+Should I Stay or Should I Go - The Clash
+My Sharona - The Knack
+Walk This Way - Aerosmith
+More Than a Feeling - Boston
+Carry on Wayward Son - Kansas
+Smells Like Teen Spirit - Nirvana
+Song 2 - Blur
+Basket Case - Green Day
+American Idiot - Green Day
+Holiday - Green Day
+All the Small Things - blink-182
+The Middle - Jimmy Eat World
+Are You Gonna Be My Girl - Jet
+Seven Nation Army - The White Stripes
+Mr. Brightside - The Killers
+Somebody Told Me - The Killers
+Everlong - Foo Fighters
+The Pretender - Foo Fighters
+In the End - Linkin Park
+Sugar, We're Goin Down - Fall Out Boy
+Misery Business - Paramore
+Can't Stop - Red Hot Chili Peppers
+The Rock Show - blink-182
+The Anthem - Good Charlotte
+Rock and Roll - Led Zeppelin
+Kickstart My Heart - Mötley Crüe
+Rebel Yell - Billy Idol
+Monkey Wrench - Foo Fighters
+
+[Country]
+9 to 5 - Dolly Parton
+Jolene - Dolly Parton
+Ring of Fire - Johnny Cash
+Folsom Prison Blues - Johnny Cash
+On the Road Again - Willie Nelson
+Boot Scootin' Boogie - Brooks & Dunn
+My Maria - Brooks & Dunn
+Chattahoochee - Alan Jackson
+It's Five O'Clock Somewhere - Alan Jackson
+Any Man of Mine - Shania Twain
+That Don't Impress Me Much - Shania Twain
+Achy Breaky Heart - Billy Ray Cyrus
+The Devil Went Down to Georgia - The Charlie Daniels Band
+Life Is a Highway - Rascal Flatts
+Fast as You - Dwight Yoakam
+Guitars, Cadillacs - Dwight Yoakam
+Amarillo by Morning - George Strait
+Check Yes or No - George Strait
+Fancy - Reba McEntire
+Goodbye Earl - The Chicks
+Wide Open Spaces - The Chicks
+Before He Cheats - Carrie Underwood
+Jesus, Take the Wheel - Carrie Underwood
+Gunpowder & Lead - Miranda Lambert
+Mama's Broken Heart - Miranda Lambert
+Redneck Woman - Gretchen Wilson
+Save a Horse (Ride a Cowboy) - Big & Rich
+Should've Been a Cowboy - Toby Keith
+I Love This Bar - Toby Keith
+Beer for My Horses - Toby Keith
+Summertime - Kenny Chesney
+She Thinks My Tractor's Sexy - Kenny Chesney
+Something Like That - Tim McGraw
+Suds in the Bucket - Sara Evans
+Chicken Fried - Zac Brown Band
+Country Girl (Shake It for Me) - Luke Bryan
+That's My Kind of Night - Luke Bryan
+Cruise - Florida Georgia Line
+Dirt Road Anthem - Jason Aldean
+My Kinda Party - Jason Aldean
+Hillbilly Bone - Blake Shelton
+Wagon Wheel - Darius Rucker
+Drink in My Hand - Eric Church
+Pontoon - Little Big Town
+Body Like a Back Road - Sam Hunt
+Tennessee Whiskey - Chris Stapleton
+Parachute - Chris Stapleton
+T-R-O-U-B-L-E - Travis Tritt
+Queen of Hearts - Juice Newton
+Fishin' in the Dark - Nitty Gritty Dirt Band
+Last Name - Carrie Underwood
+Little Bitty - Alan Jackson
+Rocky Top - The Osborne Brothers
+
+[Hip-Hop/Rap]
+Rapper's Delight - The Sugarhill Gang
+The Message - Grandmaster Flash & The Furious Five
+Walk This Way - Run-D.M.C.
+It's Tricky - Run-D.M.C.
+Push It - Salt-N-Pepa
+Shoop - Salt-N-Pepa
+Mama Said Knock You Out - LL COOL J
+Fight for Your Right - Beastie Boys
+Intergalactic - Beastie Boys
+Sabotage - Beastie Boys
+U Can't Touch This - MC Hammer
+Ice Ice Baby - Vanilla Ice
+Jump Around - House of Pain
+Jump - Kris Kross
+Baby Got Back - Sir Mix-A-Lot
+Whoomp! (There It Is) - Tag Team
+Insane in the Brain - Cypress Hill
+Hip Hop Hooray - Naughty By Nature
+Summertime - DJ Jazzy Jeff & The Fresh Prince
+Gettin' Jiggy Wit It - Will Smith
+Nuthin' but a "G" Thang - Dr. Dre
+Still D.R.E. - Dr. Dre
+California Love - 2Pac
+Hypnotize - The Notorious B.I.G.
+Juicy - The Notorious B.I.G.
+Mo Money Mo Problems - The Notorious B.I.G.
+It Was a Good Day - Ice Cube
+Gangsta's Paradise - Coolio
+Work It - Missy Elliott
+Get Ur Freak On - Missy Elliott
+Lose Control - Missy Elliott
+Hey Ya! - OutKast
+Ms. Jackson - OutKast
+B.O.B. (Bombs Over Baghdad) - Outkast
+Hot in Herre - Nelly
+Ride Wit Me - Nelly
+In Da Club - 50 Cent
+Lose Yourself - Eminem
+Without Me - Eminem
+Till I Collapse - Eminem
+99 Problems - JAY-Z
+Empire State of Mind - JAY-Z
+Yeah! - USHER
+Get Low - Lil Jon & The East Side Boyz
+Low - Flo Rida
+Gold Digger - Kanye West
+Stronger - Kanye West
+Can't Hold Us - Macklemore & Ryan Lewis
+HUMBLE. - Kendrick Lamar
+Super Bass - Nicki Minaj
+Pump It - Black Eyed Peas
+Kiss Me Thru the Phone - Soulja Boy
+Black and Yellow - Wiz Khalifa
+SICKO MODE - Travis Scott

@@ -24,7 +24,7 @@ Temporary. Delete this file, and the line about it in `CLAUDE.md`, once the step
 2. **Published.** https://github.com/ethatche/pace-picker is public and holds only `main`. The old history stays local on the branch `full-history` (plus the tag `mood-picker`). Never push those.
 3. **Done:** `.github/workflows/update-songs.yml` runs the update daily at 10:17 UTC and can be started by hand. GitHub Pages serves `main` at https://ethatche.github.io/pace-picker/. `.nojekyll` makes Pages serve the files as they are. Scheduled workflows in public repositories stop after 60 days without repository activity. The daily `songs.json` commits should count as activity, but check the Actions tab now and then.
 4. Connect pacepicker.com: set the custom domain in the Pages settings. At Squarespace, add A records to 185.199.108.153, .109.153, .110.153 and .111.153, plus a `www` CNAME to `ethatche.github.io`. Verify the domain in GitHub's account settings, then enforce HTTPS. Check that WHOIS privacy is on at Squarespace.
-5. Test on real phones once it's online: autoplay, locked screens, and keeping the screen on, which the Claude app's browser refused. Also test Safari, a Spotify Free account, and full songs in Interval Training.
+5. Test on real phones once it's online: autoplay, locked screens, and keeping the screen on, which the Claude app's browser refused. Also test Safari, a Spotify Free account, full songs in Interval Training, and whether the beeps play (an iPhone's silent switch may mute them).
 
 ## Useful to know
 - GitHub's command-line tool is signed in as `ethatche`. This project's commits use GitHub's private noreply email.

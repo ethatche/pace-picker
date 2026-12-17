@@ -288,6 +288,8 @@ function startSession() {
   };
   intervalSettings.disabled = true;
   stopMusic();
+  prepareSound(); // Allowed now, because the visitor just pressed Start.
+  bookBeepsBeforeWork();
   keepScreenOn();
   showSession();
 }
@@ -313,12 +315,14 @@ function moveToNextInterval(startTime) {
   return true;
 }
 
-function matchMusicToPhase() {
+// Music during work. Silence, then three beeps before work, at other times.
+function matchSoundToPhase() {
   if (session.phase === "work") {
     startMusic();
   } else {
     stopMusic();
   }
+  bookBeepsBeforeWork();
 }
 
 // Works from the clock instead of counting ticks, because browsers slow down
@@ -336,7 +340,7 @@ function updateSession() {
   }
 
   if (session.phase !== phaseBefore) {
-    matchMusicToPhase();
+    matchSoundToPhase();
   }
   showSession();
 }
@@ -347,7 +351,7 @@ function skipInterval() {
     return;
   }
   if (session.timeLeftWhenPaused === null) {
-    matchMusicToPhase();
+    matchSoundToPhase();
   } else {
     // Still paused, so wait at the start of the new interval until Resume.
     session.timeLeftWhenPaused = session.phaseEndsAt - Date.now();
@@ -360,12 +364,14 @@ function togglePause() {
     clearInterval(session.timer);
     session.timeLeftWhenPaused = session.phaseEndsAt - Date.now();
     stopMusic();
+    cancelBeeps();
     letScreenSleep();
   } else {
     session.phaseEndsAt = Date.now() + session.timeLeftWhenPaused;
     session.timeLeftWhenPaused = null;
     session.timer = setInterval(updateSession, 200);
-    matchMusicToPhase();
+    prepareSound();
+    matchSoundToPhase();
     keepScreenOn();
   }
   showSession();
@@ -376,6 +382,7 @@ function endSession(message) {
     clearInterval(session.timer);
     session = null;
     stopMusic();
+    cancelBeeps();
   }
   letScreenSleep();
   intervalSettings.disabled = !isIntervalMode();
@@ -421,6 +428,61 @@ function showSession() {
   const isLastInterval = session.phase === "work" && session.setNumber === session.totalSets;
   const nextName = session.phase === "work" ? "rest" : "work";
   setText(skipButton, isLastInterval ? "Skip to finish" : "Skip to " + nextName);
+}
+
+// ---------- Beeps before work ----------
+// The Web Audio API, built into browsers, makes sounds from code, so there are no
+// sound files to load. Its clock is precise, so the three beeps are booked in
+// advance at the start of each countdown or rest, instead of waiting for the
+// timer, which only checks 5 times a second.
+
+let audio = null; // The browser's sound engine, created on the first Start.
+let bookedBeeps = []; // Beeps waiting to play, so they can be cancelled.
+
+// Browsers only allow sound after a click, so Start and Resume call this.
+function prepareSound() {
+  if (audio === null) {
+    audio = new AudioContext();
+  }
+  audio.resume();
+}
+
+// "time" is in seconds on the audio clock (audio.currentTime is "now").
+function beepAt(time) {
+  const tone = audio.createOscillator(); // Makes a steady note.
+  const volume = audio.createGain(); // Controls how loud it is.
+  tone.frequency.value = 880; // A high A: clear without being shrill.
+  // A quick fade-out stops the beep ending with a click.
+  volume.gain.setValueAtTime(0.4, time);
+  volume.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
+  tone.connect(volume).connect(audio.destination);
+  tone.start(time);
+  tone.stop(time + 0.15);
+  bookedBeeps.push(tone);
+}
+
+// Books beeps at 3, 2 and 1 seconds before work starts. Does nothing during work.
+function bookBeepsBeforeWork() {
+  cancelBeeps();
+  if (audio === null || session.phase === "work") {
+    return;
+  }
+  const secondsLeft = (session.phaseEndsAt - Date.now()) / 1000;
+  for (const secondsBefore of [3, 2, 1]) {
+    const wait = secondsLeft - secondsBefore;
+    // Skips any beep whose moment has passed, such as after resuming late in a rest.
+    if (wait >= 0) {
+      beepAt(audio.currentTime + wait);
+    }
+  }
+}
+
+function cancelBeeps() {
+  // Disconnecting silences a beep, whether it has played yet or not.
+  for (const tone of bookedBeeps) {
+    tone.disconnect();
+  }
+  bookedBeeps = [];
 }
 
 // ---------- Keeping the screen on ----------

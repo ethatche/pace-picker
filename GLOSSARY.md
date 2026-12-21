@@ -13,7 +13,7 @@ One of the six lists a visitor can choose: Current Hits, or the Classics of one 
 _Avoid_: Genre (a kind of music, such as Rock)
 
 **Current Hits**:
-The most popular songs across all genres, up to 100, as of the latest daily update. Songs whose BPM is unknown are left out.
+The most popular songs across all genres, plus recent songs that are popular in one genre, as of the latest daily update. Songs whose BPM is unknown are left out.
 _Avoid_: Playlist, top hits
 
 **Classic**:

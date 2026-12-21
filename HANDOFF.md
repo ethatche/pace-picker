@@ -3,22 +3,27 @@
 Temporary. Delete this file, and the line about it in `CLAUDE.md`, once the steps below are done. `CLAUDE.md` has the decisions, the technical findings and how the site is hosted.
 
 ## State
-**Pace Picker is live at https://pacepicker.com.** Everything is committed and pushed, and the local `main` matches GitHub.
+**Pace Picker is live at https://pacepicker.com.** Everything is committed and pushed.
+
+**Check first: the Spotify player sends no messages.** On 21 December at about 12:45 PM, in the Claude app's browser, the player loaded and showed songs, but neither the "ready" event nor `playback_update` ever arrived, even after `player.play()`. Without "ready", the page never starts music. The live site did the same, though it worked there at 11:06 AM, and the page's code hadn't changed in between. Test on a real browser and a phone. If it's broken there too, check whether Spotify changed its iFrame API.
 
 Done in the last session:
 - **Categories:** Current Hits (Apple's all-genre top 100) and five classics lists replaced the five genres.
 - **Defaults:** Current Hits, 180 BPM, Interval Training, 240 s rest, 60 s work, 6 sets.
 - **Phones:** `device.js` guesses the device, enlarges the page in Desktop site mode, and picks the tip about previews. Each song has an "Open in Spotify" link.
 - **Screen:** it also stays on during Continuous Play.
+- **More songs:** `classics.txt` grew from 281 to 659 songs, aimed at BPMs with few options. Current Hits adds recent songs from seven genre charts to the overall top 100.
 
-| Category | Songs | Marked explicit | Matches at 180 | Direct matches at 180 |
+| Category | Songs | Marked explicit | Matches at 180 | Fewest matches at any BPM |
 |---|---|---|---|---|
-| Current Hits | 62 | 1 | 5 | 1 |
-| Pop Classics | 55 | 3 | 4 | 3 |
-| Dance Classics | 63 | 1 | 5 | 5 |
-| Rock Classics | 56 | 6 | 5 | 4 |
-| Country Classics | 53 | 0 | 5 | 5 |
-| Hip-Hop/Rap Classics | 54 | 36 | 3 (0 clean) | 1 |
+| Current Hits | 149 | 24 | 10 | 9 |
+| Pop Classics | 127 | 11 | 9 | 9 |
+| Dance Classics | 145 | 10 | 7 | 5 (at 160) |
+| Rock Classics | 124 | 15 | 13 | 5 (at 200) |
+| Country Classics | 131 | 1 | 9 | 5 (at 200) |
+| Hip-Hop/Rap Classics | 132 | 83 | 7 (2 clean) | 7 |
+
+Matches count half-time and double-time songs.
 
 ## Next steps
 1. **Apple's answer about the chart feed.** The owner has emailed Apple, asking it to confirm that a free, non-commercial site may use the iTunes charts and explicit labels. As of 21 December 2026 there was no reply. Ask whether one has come.
@@ -30,10 +35,10 @@ Done in the last session:
 4. **Check the Actions tab now and then:** https://github.com/ethatche/pace-picker/actions. A failed run emails the owner. GitHub stops scheduled workflows in public repositories after 60 days without activity. The daily `songs.json` commits should count as activity.
 
 ## Weak spots in the song data
-- **Few songs fit the default 180 BPM.** On phones, 30-second previews make the list repeat within one workout. More classics around 175 to 185 BPM would help.
-- **Current Hits is full of holiday songs in December**, and 38 of its 100 songs weren't on ReccoBeats on 21 December.
-- **No matches at all:** Dance Classics at 160 and 190, Pop Classics at 150, Hip-Hop/Rap Classics at 140. The page offers the nearest BPM that has songs.
-- **Marked explicit only because Apple gave no rating:** Better Off Alone, Walk This Way and It's Tricky (both Run-D.M.C.), and American Idiot. To recheck one, remove its entry from `songs.json` and rerun.
+- **Current Hits is full of holiday songs in December.** About 220 of the 369 chart songs weren't on ReccoBeats on 21 December. The daily update retries them, which takes about 15 minutes.
+- **Thinnest spots:** Dance Classics at 155 to 165 and 185 to 190, and Rock and Country Classics at 200.
+- **Clean hip-hop is still scarce at fast paces:** 2 clean matches at 180.
+- **Marked explicit only because Apple gave no rating:** Bangarang, Now You're Gone, Taki Taki, How Much Is the Fish?, One (Always Hardcore), Nessaja, FRIENDS, When It Rains It Pours, Better Off Alone, Walk This Way and It's Tricky (both Run-D.M.C.), and American Idiot. To recheck one, remove its entry from `songs.json` and rerun.
 - **Gonna Make You Sweat** was set to clean by hand: Apple spells the artist "C+C", but ReccoBeats only finds "C&C". The program reuses saved labels, so the fix lasts.
 
 ## Useful to know

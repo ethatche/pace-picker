@@ -1,7 +1,8 @@
 """Build songs.json, the list of songs the website reads.
 
 There are six categories: "Current Hits", which is Apple's top 100 across all
-genres, and one list of classics for each genre in classics.txt. For each category:
+genres plus the recent songs in its genre charts, and one list of classics for
+each genre in classics.txt. For each category:
   1. Get its songs, from Apple's chart feed or from classics.txt.
   2. Find each song on ReccoBeats, which knows its Spotify link and BPM.
   3. Save the songs that have both.
@@ -24,13 +25,26 @@ import urllib.request
 from datetime import datetime, timezone
 
 CURRENT_HITS = "Current Hits"
+# Apple lists at most 100 songs per chart, so these genre charts add more hits.
+# The numbers are Apple's IDs for the genres.
+EXTRA_CHARTS = {
+    "Pop": 14,
+    "Dance": 17,
+    "Rock": 21,
+    "Country": 6,
+    "Hip-Hop/Rap": 18,
+    "Alternative": 20,
+    "R&B/Soul": 15,
+}
+# Genre charts include old songs that still sell, so only newer ones count as hits.
+RECENT_YEARS = 3
 # The genres in classics.txt. Each becomes a category, such as "Pop Classics".
 CLASSIC_GENRES = ["Pop", "Dance", "Rock", "Country", "Hip-Hop/Rap"]
 
 OUTPUT_FILE = "songs.json"
 CLASSICS_FILE = "classics.txt"
 
-APPLE_CHART = "https://itunes.apple.com/us/rss/topsongs/limit=100/explicit=true/json"
+APPLE_CHART = "https://itunes.apple.com/us/rss/topsongs/limit=100/explicit=true/{}json"
 APPLE_LOOKUP = "https://itunes.apple.com/lookup"
 APPLE_SEARCH = "https://itunes.apple.com/search"
 RECCOBEATS = "https://api.reccobeats.com/v1"
@@ -90,26 +104,47 @@ def remove_extras(title):
     return re.sub(rf"\s+-\s+(\d{{4}} )?({extras})\b.*$", "", title, flags=re.I)
 
 
-def get_chart():
-    """Return Apple's top songs across all genres, in chart order."""
-    entries = get_json(APPLE_CHART)["feed"]["entry"]
+def get_chart(genre_id=None):
+    """Return Apple's top songs in chart order, for one genre or for all of them."""
+    genre = f"genre={genre_id}/" if genre_id else ""
     songs = []
-    for position, entry in enumerate(entries, start=1):
+    for entry in get_json(APPLE_CHART.format(genre))["feed"]["entry"]:
         songs.append({
-            "position": position,
             "apple_id": entry["id"]["attributes"]["im:id"],
             "title": entry["im:name"]["label"],
             "artist": entry["im:artist"]["label"],
+            # Dates start with the year: 2026-12-04T00:00:00-07:00. A few songs have none.
+            "year": int(entry.get("im:releaseDate", {}).get("label", "0")[:4]),
         })
     return songs
 
 
+def get_current_hits():
+    """Return the overall top 100, then the recent songs from each genre chart."""
+    hits = get_chart()
+    oldest_year = datetime.now(timezone.utc).year - RECENT_YEARS
+    for genre_id in EXTRA_CHARTS.values():
+        hits += [song for song in get_chart(genre_id) if song["year"] >= oldest_year]
+
+    # The charts overlap, so keep only the first place each song appears.
+    unique = {}
+    for song in hits:
+        unique.setdefault(song_key(song), song)
+    for position, song in enumerate(unique.values(), start=1):
+        song["position"] = position
+    return list(unique.values())
+
+
 def get_explicit_ids(songs):
     """Return the Apple IDs of the songs Apple marks as explicit."""
-    ids = ",".join(song["apple_id"] for song in songs)
-    results = get_json(APPLE_LOOKUP, {"id": ids, "country": "us"})["results"]
-    return {str(item["trackId"]) for item in results
-            if item.get("trackExplicitness") == "explicit"}
+    explicit_ids = set()
+    # Apple accepts up to 200 IDs at a time.
+    for start in range(0, len(songs), 200):
+        ids = ",".join(song["apple_id"] for song in songs[start:start + 200])
+        results = get_json(APPLE_LOOKUP, {"id": ids, "country": "us"})["results"]
+        explicit_ids.update(str(item["trackId"]) for item in results
+                            if item.get("trackExplicitness") == "explicit")
+    return explicit_ids
 
 
 def is_same_song(song, track):
@@ -308,7 +343,7 @@ def main():
         print(f"\n{name}")
         try:
             if name == CURRENT_HITS:
-                songs = get_chart()
+                songs = get_current_hits()
                 explicit_ids = get_explicit_ids(songs)
             else:
                 songs = classics.get(name.removesuffix(" Classics"), [])

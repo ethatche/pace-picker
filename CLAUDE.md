@@ -15,7 +15,7 @@ If `HANDOFF.md` exists, read it first: it says what was in progress.
 - BPM slider: 80 to 200, steps of 5, starting at 180. Categories: Current Hits (the default), Pop Classics, Dance Classics, Rock Classics, Country Classics, Hip-Hop/Rap Classics.
 - Direct matches first (within 5 BPM, closest first), then labelled half-time and double-time matches.
 - Songs with no known BPM are left out. Holiday songs stay in. Explicit songs are included and marked, with a checkbox to hide them.
-- Current Hits is Apple's top 100 across all genres. Each classics category is one genre from the hand-picked `classics.txt`. The two kinds aren't mixed, though a song can be in both. `songs.json` still calls its categories "genres".
+- Current Hits is Apple's top 100 across all genres, then the recent songs from seven genre charts (Pop, Dance, Rock, Country, Hip-Hop/Rap, Alternative, R&B/Soul). Recent means released in the last three years, because old songs still sell well enough to chart. Apple lists at most 100 songs per chart. Each classics category is one genre from the hand-picked `classics.txt`. The two kinds aren't mixed, though a song can be in both. `songs.json` still calls its categories "genres".
 - If nothing matches, say so and offer the nearest BPM that has songs.
 - The list sits beside the player, or below it on phones.
 - **Themes:** eight, picked from a menu by the title and remembered per device (`theme.js`). The default is Midnight equalizer. The others are Night track, Purple equalizer, Heartbeat, Stadium lights, Deep sound waves, Sunrise run and Fresh mint. "Pace" takes the theme's accent colour. Each theme is a block of colour variables in `style.css`. Text must reach the usual contrast standard (4.5:1, or 3:1 for the big title) in every theme.

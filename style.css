@@ -390,8 +390,16 @@ button:disabled {
    colours apart. */
 
 #session {
+  position: relative; /* End workout is placed in its top-left corner. */
   margin: 1.5rem 0;
   text-align: center;
+}
+
+/* While a workout runs, leave room at the top for End workout. */
+#session[data-phase="ready"],
+#session[data-phase="work"],
+#session[data-phase="rest"] {
+  padding-top: 2.5rem;
 }
 
 /* The get-ready countdown hints at the accent colour that work is about to bring. */
@@ -456,10 +464,14 @@ button:disabled {
   min-width: 9rem;
 }
 
-/* A button that looks like a link, for ending the workout early. */
+/* A button that looks like a link, for ending the workout early. It sits in
+   the top-left corner, away from the other buttons, so it isn't pressed by mistake. */
 .quiet-button {
-  margin-top: 1rem;
+  position: absolute;
+  top: 0.4rem;
+  left: 0.6rem;
   padding: 0.5rem;
+  font-size: 0.9rem;
   border: none;
   background: none;
   color: inherit;

@@ -40,7 +40,7 @@ If `HANDOFF.md` exists, read it first: it says what was in progress.
 ## What testing showed
 - Logged-out visitors get previews of about 30 seconds. Always show a tip about previews, because the page can't tell who is logged in.
 - Spotify's player forces previews on phones and in Safari, even when logged in. It decides from the browser's user agent (read from its code, 21 December 2026; Spotify doesn't document it). Chrome's "Desktop site" option gave the owner full songs on a Google Pixel. Desktop mode is untested on iPhones, so the note doesn't suggest it there.
-- On the Pixel, autoplay, song changes, resuming after a rest and beep volume all work. Music carries on with the screen off, but the next song may not start.
+- On the Pixel (21 December 2026), all of these work: autoplay, song changes, resuming after a rest, beep volume, the screen staying on in Continuous Play, Desktop site mode (recognised, enlarged, full songs), "Open in Spotify" opening the app, and the "Next song" and "+10 s" buttons. Music carries on with the screen off.
 - Some browsers block autoplay. Keep the "If the music doesn't start, press play" message.
 - The player sends "ready" after every song loads, so `play()` is called only once a song is ready.
 - Spotify documents no "song finished" event, but `playback_update` reveals it: `position` reaches `duration` while `isPaused` is still false. Full songs then send a second update, paused at 0, so move on only once per song.

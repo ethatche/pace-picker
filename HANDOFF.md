@@ -28,7 +28,7 @@ Matches count half-time and double-time songs.
    - Meanwhile the site uses Apple's feed with a credit. Apple's partner tools page says "You can add these feeds to your website", but its general website terms ask for written consent.
    - If Apple says no, switch to a hand-picked list of current hits, kept like `classics.txt`. The explicit labels would then need another source.
    - Already ruled out: Billboard (bans scraping), Last.fm (needs a paid Pro account, personal projects only, no permanent copies), Spotify (charts need a partner contract, and editorial playlists have been closed to new apps since November 2024), and ListenBrainz (no genres, and a narrow audience).
-2. **Remaining phone tests, which only the owner can do.** The Pixel results are in `CLAUDE.md`. Still to check there: that the page is recognised and enlarged with Desktop site on (only simulated so far), that the screen stays on in Continuous Play in the normal view, and that "Open in Spotify" opens the app. Untested: iPhones (including whether the silent switch mutes the beeps) and a Spotify Free account.
+2. **Remaining phone tests, which only the owner can do.** The Pixel tests all passed (see `CLAUDE.md`). Untested: iPhones (including whether the silent switch mutes the beeps) and a Spotify Free account.
 3. **Review `classics.txt`.** The owner hasn't reviewed it yet. The daily update picks up edits, or run `py update_songs.py` and push.
 4. **Check the Actions tab now and then:** https://github.com/ethatche/pace-picker/actions. A failed run emails the owner. GitHub stops scheduled workflows in public repositories after 60 days without activity. The daily `songs.json` commits should count as activity.
 

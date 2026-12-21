@@ -8,16 +8,20 @@ A public website that gives people exercising popular songs that fit their pace.
 The beats per minute a visitor chooses to match their pace, always a multiple of 5.
 _Avoid_: Number, speed, mood
 
-**Genre Chart**:
-The most popular songs in one genre, up to 100, as of the latest daily update. Songs whose BPM is unknown are left out.
+**Category**:
+One of the six lists a visitor can choose: Current Hits, or the Classics of one genre, such as Pop Classics.
+_Avoid_: Genre (a kind of music, such as Rock)
+
+**Current Hits**:
+The most popular songs across all genres, up to 100, as of the latest daily update. Songs whose BPM is unknown are left out.
 _Avoid_: Playlist, top hits
 
 **Classic**:
-A well-known older song, picked by hand, offered alongside its genre's Genre Chart.
+A well-known older song, picked by hand and listed under its genre.
 _Avoid_: Oldie, throwback
 
 **Direct Match**:
-A chart song or Classic in the chosen genre whose BPM is within 5 of the Target BPM.
+A song in the chosen Category whose BPM is within 5 of the Target BPM.
 _Avoid_: Exact match
 
 **Half-Time Match**:
@@ -29,7 +33,7 @@ A song that fits the pace at one step every two beats, because half its BPM is w
 _Avoid_: Fast match
 
 **Results**:
-Every Direct, Half-Time and Double-Time Match for one Target BPM and genre, with Direct Matches first.
+Every Direct, Half-Time and Double-Time Match for one Target BPM and Category, with Direct Matches first.
 _Avoid_: Playlist, queue
 
 **Continuous Play**:

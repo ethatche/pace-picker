@@ -1,10 +1,10 @@
 """Build songs.json, the list of songs the website reads.
 
-For each genre:
-  1. Get the current top 100 from Apple's chart feed.
-  2. Add the older songs listed in classics.txt.
-  3. Find each song on ReccoBeats, which knows its Spotify link and BPM.
-  4. Save the songs that have both.
+There are six categories: "Current Hits", which is Apple's top 100 across all
+genres, and one list of classics for each genre in classics.txt. For each category:
+  1. Get its songs, from Apple's chart feed or from classics.txt.
+  2. Find each song on ReccoBeats, which knows its Spotify link and BPM.
+  3. Save the songs that have both.
 
 Songs already in songs.json are reused, because a song's BPM doesn't change.
 Delete songs.json to look everything up again.
@@ -23,19 +23,14 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-# Apple's ID number for each genre.
-GENRES = {
-    "Pop": 14,
-    "Dance": 17,
-    "Rock": 21,
-    "Country": 6,
-    "Hip-Hop/Rap": 18,
-}
+CURRENT_HITS = "Current Hits"
+# The genres in classics.txt. Each becomes a category, such as "Pop Classics".
+CLASSIC_GENRES = ["Pop", "Dance", "Rock", "Country", "Hip-Hop/Rap"]
 
 OUTPUT_FILE = "songs.json"
 CLASSICS_FILE = "classics.txt"
 
-APPLE_CHART = "https://itunes.apple.com/us/rss/topsongs/limit=100/explicit=true/genre={}/json"
+APPLE_CHART = "https://itunes.apple.com/us/rss/topsongs/limit=100/explicit=true/json"
 APPLE_LOOKUP = "https://itunes.apple.com/lookup"
 APPLE_SEARCH = "https://itunes.apple.com/search"
 RECCOBEATS = "https://api.reccobeats.com/v1"
@@ -95,9 +90,9 @@ def remove_extras(title):
     return re.sub(rf"\s+-\s+(\d{{4}} )?({extras})\b.*$", "", title, flags=re.I)
 
 
-def get_chart(genre_id):
-    """Return Apple's top songs for one genre, in chart order."""
-    entries = get_json(APPLE_CHART.format(genre_id))["feed"]["entry"]
+def get_chart():
+    """Return Apple's top songs across all genres, in chart order."""
+    entries = get_json(APPLE_CHART)["feed"]["entry"]
     songs = []
     for position, entry in enumerate(entries, start=1):
         songs.append({
@@ -198,7 +193,7 @@ def read_classics():
                 continue
             if line.startswith("["):
                 genre = line.strip("[]")
-                if genre not in GENRES:
+                if genre not in CLASSIC_GENRES:
                     raise ValueError(f"Unknown genre in {CLASSICS_FILE}: {genre}")
                 classics[genre] = []
             else:
@@ -227,26 +222,23 @@ def look_up(song, known):
         return result
     except urllib.error.HTTPError as error:
         # ReccoBeats didn't accept this song's details. Skip it, because one odd
-        # song shouldn't stop the whole genre from updating.
+        # song shouldn't stop the whole category from updating.
         print(f"  Skipped {song['title']} - {song['artist']}: {error}")
         return None
 
 
-def build_genre(name, classics, known):
-    """Return the finished song list for one genre and print what was missed."""
-    print(f"\n{name}")
-    chart = get_chart(GENRES[name])
-    explicit_ids = get_explicit_ids(chart)
+def build_category(songs, explicit_ids, known):
+    """Return the finished song list for one category and print what was missed.
 
+    explicit_ids holds the Apple IDs of explicit chart songs. Classics have no
+    Apple ID, so their ratings are looked up one at a time instead.
+    """
     finished = []
     used_ids = set()
     missing = []
 
-    # Chart songs go first, so a classic that's charting counts as a chart song.
-    for song in chart + classics:
-        classic = "position" not in song
-        label = f"{song['title']} - {song['artist']}" + (" (classic)" if classic else "")
-
+    for song in songs:
+        label = f"{song['title']} - {song['artist']}"
         result = look_up(song, known)
         if result is None:
             missing.append(label)
@@ -257,7 +249,7 @@ def build_genre(name, classics, known):
         used_ids.add(spotify_id)
 
         saved = known.get(song_key(song))
-        if not classic:
+        if "apple_id" in song:
             explicit = song["apple_id"] in explicit_ids
         elif saved:
             explicit = saved["explicit"]
@@ -273,14 +265,11 @@ def build_genre(name, classics, known):
             "artist": song["artist"],
             "bpm": round(bpm),
             "explicit": explicit,
-            "classic": classic,
-            "position": song.get("position"),
+            "position": song.get("position"),  # None for classics.
             "spotifyId": spotify_id,
         })
 
-    classic_count = sum(song["classic"] for song in finished)
-    print(f"  Ready: {len(finished) - classic_count} of {len(chart)} chart songs, "
-          f"{classic_count} of {len(classics)} classics")
+    print(f"  Ready: {len(finished)} of {len(songs)} songs")
     print(f"  Missing: {len(missing)}")
     for label in missing:
         print(f"    {label}")
@@ -308,24 +297,40 @@ def main():
     data = load_saved()
     failed = []
 
-    for name in GENRES:
-        old_songs = data["genres"].get(name, {}).get("songs", [])
-        known = {song_key(song): song for song in old_songs}
+    # Songs saved in any category, because a hit can also be a classic.
+    known = {}
+    for saved_category in data["genres"].values():
+        for song in saved_category["songs"]:
+            known[song_key(song)] = song
+
+    categories = [CURRENT_HITS] + [f"{genre} Classics" for genre in CLASSIC_GENRES]
+    for name in categories:
+        print(f"\n{name}")
         try:
-            songs = build_genre(name, classics.get(name, []), known)
-            if not songs:
+            if name == CURRENT_HITS:
+                songs = get_chart()
+                explicit_ids = get_explicit_ids(songs)
+            else:
+                songs = classics.get(name.removesuffix(" Classics"), [])
+                explicit_ids = set()
+            finished = build_category(songs, explicit_ids, known)
+            if not finished:
                 raise RuntimeError("No songs were ready")
         except Exception as error:
-            # Keep this genre's last good list and carry on with the others.
+            # Keep this category's last good list and carry on with the others.
             print(f"  FAILED, keeping the old list: {error}")
             failed.append(name)
             continue
 
         data["genres"][name] = {
             "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-            "songs": songs,
+            "songs": finished,
         }
         save(data)
+
+    # The page's menu follows this order. Categories no longer used are dropped.
+    data["genres"] = {name: data["genres"][name] for name in categories if name in data["genres"]}
+    save(data)
 
     if failed:
         # A non-zero exit code is how GitHub will know to report a problem.

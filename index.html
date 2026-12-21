@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="style.css">
   <!-- Loads before the page is drawn, so a saved theme shows without a flash of the default. -->
   <script src="theme.js"></script>
+  <!-- Also loads early, so the page is the right size from the start. -->
+  <script src="device.js"></script>
 </head>
 <body>
   <main>
@@ -34,12 +36,12 @@
     <div class="panel settings-panel">
     <form id="settings">
       <div class="field">
-        <label for="bpm">Beats per minute: <output id="bpm-value" for="bpm">160</output></label>
-        <input id="bpm" type="range" min="80" max="200" step="5" value="160">
+        <label for="bpm">Beats per minute: <output id="bpm-value" for="bpm">180</output></label>
+        <input id="bpm" type="range" min="80" max="200" step="5" value="180">
       </div>
 
       <div class="field">
-        <label for="genre">Genre</label>
+        <label for="genre">Category</label>
         <!-- script.js fills this in from songs.json. -->
         <select id="genre"></select>
       </div>
@@ -51,20 +53,20 @@
       <fieldset>
         <legend>Mode</legend>
         <label class="check">
-          <input type="radio" name="mode" value="continuous" checked> Continuous play
+          <input type="radio" name="mode" value="continuous"> Continuous play
         </label>
         <label class="check">
-          <input type="radio" name="mode" value="interval"> Interval training
+          <input type="radio" name="mode" value="interval" checked> Interval training
         </label>
       </fieldset>
 
-      <!-- "disabled" also stops the browser checking these numbers while they're hidden. -->
-      <fieldset id="interval-settings" hidden disabled>
+      <!-- script.js hides this in Continuous play. -->
+      <fieldset id="interval-settings">
         <legend>Intervals</legend>
         <div class="interval-fields">
           <div class="field">
             <label for="rest-length">Rest interval (seconds)</label>
-            <input id="rest-length" type="number" min="10" max="600" step="5" value="30" required>
+            <input id="rest-length" type="number" min="10" max="600" step="5" value="240" required>
           </div>
           <div class="field">
             <label for="work-length">Work interval (seconds)</label>
@@ -72,7 +74,7 @@
           </div>
           <div class="field">
             <label for="set-count">Sets</label>
-            <input id="set-count" type="number" min="1" max="50" step="1" value="8" required>
+            <input id="set-count" type="number" min="1" max="50" step="1" value="6" required>
           </div>
         </div>
         <p id="total-time"></p>
@@ -100,22 +102,47 @@
       <div class="panel">
         <!-- Spotify replaces this div with its own player. -->
         <div id="player"></div>
-        <p class="note">
-          Only hearing a preview?
-          <!-- target="_blank" opens a new tab, so this page stays open. -->
-          <a href="https://accounts.spotify.com/login" target="_blank" rel="noopener">Log into Spotify</a>
-          in this browser, then refresh this page.
-        </p>
+        <!-- style.css shows only the tip for this device, which device.js works out.
+             The page can't tell who is logged in, so the tips always show.
+             target="_blank" opens a new tab, so this page stays open. -->
+        <div class="note">
+          <p><strong>Only hearing previews?</strong></p>
+          <p data-tip="computer">
+            <a href="https://accounts.spotify.com/login" target="_blank" rel="noopener">Log into Spotify</a>
+            in this browser, then refresh this page. Safari only plays previews, so use
+            another browser, such as Chrome.
+          </p>
+          <div data-tip="android">
+            <p>Spotify only plays previews on phone versions of websites. To hear full songs in Chrome:</p>
+            <ol>
+              <li><a href="https://accounts.spotify.com/login" target="_blank" rel="noopener">Log into Spotify</a>, then come back to this page.</li>
+              <li>Tap the <strong>&#8942;</strong> menu at the top right.</li>
+              <li>Tick <strong>Desktop site</strong>.</li>
+            </ol>
+            <p>Or tap <strong>Open in Spotify</strong> under a song to hear it there.</p>
+          </div>
+          <p data-tip="iphone">
+            Spotify only plays previews on phone versions of websites. Tap
+            <strong>Open in Spotify</strong> under a song to hear all of it there.
+          </p>
+          <p data-tip="phone-desktop">
+            <a href="https://accounts.spotify.com/login" target="_blank" rel="noopener">Log into Spotify</a>
+            in this browser, then refresh this page. Still only previews? Tap
+            <strong>Open in Spotify</strong> under a song to hear all of it there.
+          </p>
+        </div>
       </div>
       <div class="panel">
         <h2 id="results-heading"></h2>
         <ol id="song-list"></ol>
-        <p id="updated" class="note"></p>
-        <!-- Credits Apple, whose free chart feed supplies the chart songs and explicit labels. -->
-        <p class="note">
-          Chart songs from
-          <a href="https://www.apple.com/itunes/" target="_blank" rel="noopener">Apple's iTunes top songs charts</a>.
-        </p>
+        <div id="chart-notes">
+          <p id="updated" class="note"></p>
+          <!-- Credits Apple, whose free chart feed supplies the chart songs and explicit labels. -->
+          <p class="note">
+            Chart songs from
+            <a href="https://www.apple.com/itunes/" target="_blank" rel="noopener">Apple's iTunes top songs charts</a>.
+          </p>
+        </div>
       </div>
     </section>
   </main>

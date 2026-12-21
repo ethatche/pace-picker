@@ -1,4 +1,4 @@
-# Well-known older songs to offer alongside the current charts.
+# Well-known older songs. Each genre below is a category on the site, such as "Pop Classics".
 # One song per line, written as:  Title - Artist
 # Each song goes under its genre, and the genre names must match update_songs.py.
 # Lines starting with # are ignored.

@@ -38,7 +38,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python update_songs.py
 
-      # If one genre failed, the others were still saved, so keep them.
+      # If one category failed, the others were still saved, so keep them.
       # The run is still marked as failed, which makes GitHub send an email.
       - name: Save songs.json if it changed
         if: ${{ !cancelled() }}

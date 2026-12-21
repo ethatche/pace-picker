@@ -35,6 +35,7 @@ const stopButton = document.querySelector("#stop");
 const resultsSection = document.querySelector("#results");
 const resultsHeading = document.querySelector("#results-heading");
 const songList = document.querySelector("#song-list");
+const chartNotes = document.querySelector("#chart-notes");
 const updatedText = document.querySelector("#updated");
 
 // ---------- What the page remembers ----------
@@ -54,7 +55,8 @@ let songTimeLeft = null; // Milliseconds left in the current song, or null if un
 
 // The running interval session, or null when there isn't one.
 let session = null;
-let wakeLock = null;
+let wakeLock = null; // The browser's promise to keep the screen on, or null.
+let songPlaying = false; // Is a song playing in Continuous Play?
 
 // ---------- Choosing songs ----------
 
@@ -97,13 +99,14 @@ function findSongs(targetBpm) {
     if (a.distance !== b.distance) {
       return a.distance - b.distance;
     }
-    // Equally close: chart songs go before classics, which have no position.
+    // Equally close: higher in the chart goes first. Classics have no position, so
+    // they stay in the order of classics.txt.
     return (a.position ?? 1000) - (b.position ?? 1000);
   });
   return matches;
 }
 
-// Returns the closest BPM that has songs, or null if the genre has none at all.
+// Returns the closest BPM that has songs, or null if the category has none at all.
 function findNearestBpm(targetBpm) {
   let nearest = null;
   for (let bpm = SLOWEST_BPM; bpm <= FASTEST_BPM; bpm += BPM_STEP) {
@@ -122,7 +125,6 @@ function describeSong(song) {
   const labels = [];
   if (song.kind === "half") labels.push("Half-time");
   if (song.kind === "double") labels.push("Double-time");
-  if (song.classic) labels.push("Classic");
   if (song.explicit) labels.push("Explicit");
   return labels.join(" · ");
 }
@@ -133,6 +135,20 @@ function makeSpan(text, className) {
   span.textContent = text;
   span.className = className;
   return span;
+}
+
+// Phones only get previews here, so this offers the whole song in Spotify itself.
+// On a phone with the Spotify app, the link normally opens the app.
+function makeSpotifyLink(song) {
+  const link = document.createElement("a");
+  link.href = "https://open.spotify.com/track/" + song.spotifyId;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Open in Spotify";
+  // Screen readers can list links on their own, so say which song this one is for.
+  link.setAttribute("aria-label", `Open in Spotify: ${song.title} by ${song.artist}`);
+  link.addEventListener("click", pauseForSpotify);
+  return link;
 }
 
 function showResults() {
@@ -148,14 +164,16 @@ function showResults() {
     button.addEventListener("click", () => chooseSong(index));
 
     const item = document.createElement("li");
-    item.append(button);
+    item.append(button, makeSpotifyLink(song));
     songList.append(item);
   });
 
   const songWord = results.length === 1 ? "song" : "songs";
   resultsHeading.textContent =
-    `${results.length} ${genreSelect.value} ${songWord} for ${bpmSlider.value} BPM`;
+    `${genreSelect.value} for ${bpmSlider.value} BPM (${results.length} ${songWord})`;
 
+  // Only the current hits come from a chart that changes.
+  chartNotes.hidden = genreSelect.value !== "Current Hits";
   // Without a time, JavaScript reads the date as UTC, which can show the day before.
   const updated = new Date(songData.genres[genreSelect.value].updated + "T00:00");
   updatedText.textContent =
@@ -232,6 +250,18 @@ function stopMusic() {
   }
 }
 
+// Stops this page playing over the song that was just opened in Spotify.
+function pauseForSpotify() {
+  if (session !== null) {
+    if (session.timeLeftWhenPaused === null) {
+      togglePause();
+    }
+  } else if (player !== null) {
+    // Not stopMusic: if the visitor presses play again, songs should still follow on.
+    player.pause();
+  }
+}
+
 function handlePlaybackUpdate(event) {
   const { position, duration, isPaused } = event.data;
   if (duration > 0) {
@@ -241,6 +271,10 @@ function handlePlaybackUpdate(event) {
   // Rests are silent, even if something starts the player during one.
   if (session !== null && !wantMusic && !isPaused && position < duration) {
     player.pause();
+  }
+
+  if (!isIntervalMode()) {
+    updateSongPlaying(position, duration, isPaused);
   }
 
   // Spotify has no "song finished" message, but the position reaches the length.
@@ -519,23 +553,46 @@ function cancelBeeps() {
 
 // ---------- Keeping the screen on ----------
 
+// Phones often hold back pages while the screen is off, which can stop the next
+// song or interval from starting.
+function shouldKeepScreenOn() {
+  if (session !== null) {
+    return session.timeLeftWhenPaused === null;
+  }
+  return !isIntervalMode() && songPlaying;
+}
+
+// Keeps the screen on while Continuous Play has a song playing.
+function updateSongPlaying(position, duration, isPaused) {
+  if (!isPaused && !songPlaying) {
+    songPlaying = true;
+    keepScreenOn();
+  }
+  // Spotify also says "paused" between songs, at the very start or end. Only a
+  // pause partway through means the visitor stopped the music.
+  if (isPaused && songPlaying && position > 0 && position < duration) {
+    letScreenSleep();
+  }
+}
+
 // "async" and "await" let the page carry on while the browser answers a request.
 async function keepScreenOn() {
   try {
     const lock = await navigator.wakeLock.request("screen");
-    // The session may have ended or paused while we waited for the answer.
-    if (session === null || session.timeLeftWhenPaused !== null) {
+    // Things may have changed while we waited for the answer.
+    if (!shouldKeepScreenOn() || (wakeLock !== null && !wakeLock.released)) {
       lock.release();
     } else {
       wakeLock = lock;
     }
   } catch (error) {
-    // Some browsers can't do this, or refuse on low battery. The workout still works.
+    // Some browsers can't do this, or refuse on low battery. The music still works.
     console.log("Couldn't keep the screen on:", error);
   }
 }
 
 function letScreenSleep() {
+  songPlaying = false; // The next "playing" update asks for the screen again.
   if (wakeLock !== null) {
     wakeLock.release();
     wakeLock = null;
@@ -544,8 +601,7 @@ function letScreenSleep() {
 
 // Browsers cancel the request when the page is hidden, so ask again on return.
 document.addEventListener("visibilitychange", () => {
-  const running = session !== null && session.timeLeftWhenPaused === null;
-  if (document.visibilityState === "visible" && running) {
+  if (document.visibilityState === "visible" && shouldKeepScreenOn()) {
     keepScreenOn();
   }
 });
@@ -565,7 +621,7 @@ function findAndPlay() {
 
   if (!found) {
     stopMusic();
-    statusText.textContent = `No ${genreSelect.value} songs fit ${targetBpm} BPM.`;
+    statusText.textContent = `No ${genreSelect.value} fit ${targetBpm} BPM.`;
     const nearestBpm = findNearestBpm(targetBpm);
     if (nearestBpm !== null) {
       nearestButton.textContent = `Try ${nearestBpm} BPM`;

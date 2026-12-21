@@ -450,10 +450,28 @@ button:disabled {
   }
 }
 
+/* A phone with Desktop site on: enlarge everything to normal phone size, and
+   stack the player and list, because the screen isn't really wide. */
+[data-device="phone-desktop"] body {
+  zoom: var(--enlarge);
+}
+
+[data-device="phone-desktop"] #results {
+  grid-template-columns: 1fr;
+}
+
+[data-device="phone-desktop"] #song-list {
+  max-height: none;
+}
+
 #song-list {
   margin: 0;
   padding: 4px;
   list-style: none;
+}
+
+#song-list li {
+  margin-bottom: 0.75rem;
 }
 
 #song-list button {
@@ -461,9 +479,15 @@ button:disabled {
   grid-template-columns: 1fr auto;
   gap: 0.2rem 1rem;
   width: 100%;
-  margin-bottom: 0.5rem;
   padding: 0.7rem 1rem;
   text-align: left;
+}
+
+/* The padding makes the link easier to tap. */
+#song-list a {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
 }
 
 /* script.js sets aria-current, which also tells screen readers what's chosen. */
@@ -489,6 +513,27 @@ button:disabled {
 
 .note {
   font-size: 0.9rem;
+}
+
+/* Each device sees only its own tip. device.js sets data-device on the page. */
+[data-tip] {
+  display: none;
+}
+
+[data-device="computer"] [data-tip="computer"],
+[data-device="android"] [data-tip="android"],
+[data-device="iphone"] [data-tip="iphone"],
+[data-device="phone-desktop"] [data-tip="phone-desktop"] {
+  display: block;
+}
+
+.note ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.note li {
+  margin-bottom: 0.4rem;
 }
 
 a {

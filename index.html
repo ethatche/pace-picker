@@ -93,9 +93,27 @@
       <p id="countdown"></p>
       <p id="set-number"></p>
       <button id="start" class="main-button">Start</button>
-      <button id="pause" hidden>Pause</button>
-      <button id="skip" hidden>Skip</button>
-      <button id="stop" hidden>Finish</button>
+
+      <!-- Shown while a workout runs. The buttons are grouped by what they change,
+           so "Skip to rest" and "Next song" can't be mixed up. -->
+      <div id="session-controls" hidden>
+        <div class="control-group" role="group" aria-labelledby="workout-label">
+          <p id="workout-label" class="group-label">Workout</p>
+          <div class="button-row">
+            <button id="pause" class="main-button">Pause</button>
+            <button id="skip">Skip</button>
+          </div>
+        </div>
+        <div class="control-group" role="group" aria-labelledby="music-label">
+          <p id="music-label" class="group-label">Music</p>
+          <div class="button-row">
+            <button id="next-song">Next song</button>
+            <button id="forward" aria-label="Forward 10 seconds">+10 s</button>
+          </div>
+        </div>
+        <!-- Looks like a link, so it isn't pressed by mistake instead of Pause. -->
+        <button id="stop" class="quiet-button">End workout</button>
+      </div>
     </section>
 
     <section id="results" hidden>

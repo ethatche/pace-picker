@@ -32,6 +32,9 @@ const startButton = document.querySelector("#start");
 const pauseButton = document.querySelector("#pause");
 const skipButton = document.querySelector("#skip");
 const stopButton = document.querySelector("#stop");
+const sessionControls = document.querySelector("#session-controls");
+const nextSongButton = document.querySelector("#next-song");
+const forwardButton = document.querySelector("#forward");
 const resultsSection = document.querySelector("#results");
 const resultsHeading = document.querySelector("#results-heading");
 const songList = document.querySelector("#song-list");
@@ -52,6 +55,7 @@ let songReady = false; // Has Spotify finished loading the current song?
 let songStarted = false; // Has the current song begun playing?
 let songFinished = false;
 let songTimeLeft = null; // Milliseconds left in the current song, or null if unknown.
+let songPosition = 0; // Milliseconds into the current song.
 
 // The running interval session, or null when there isn't one.
 let session = null;
@@ -196,6 +200,7 @@ function loadCurrentSong() {
   songReady = false;
   songStarted = false;
   songTimeLeft = null;
+  songPosition = 0;
   const uri = "spotify:track:" + results[currentIndex].spotifyId;
 
   if (player !== null) {
@@ -266,6 +271,7 @@ function handlePlaybackUpdate(event) {
   const { position, duration, isPaused } = event.data;
   if (duration > 0) {
     songTimeLeft = duration - position; // Spotify gives both in milliseconds.
+    songPosition = position;
   }
 
   // Rests are silent, even if something starts the player during one.
@@ -294,6 +300,27 @@ function chooseSong(index) {
   }
   // In a rest, the song loads silently and waits for the next work interval.
   loadCurrentSong();
+}
+
+// Moves on to the next song in the list. During work it plays straight away.
+// During a rest or the countdown it waits, silently, for the next work interval.
+function nextSong() {
+  chooseSong((currentIndex + 1) % results.length);
+}
+
+const FORWARD_SECONDS = 10;
+
+// Jumps 10 seconds ahead. Near the end of a song, it moves to the next song instead.
+function skipForward() {
+  if (!songStarted) {
+    return; // Spotify can't jump ahead in a song that hasn't started.
+  }
+  if (songTimeLeft !== null && songTimeLeft <= FORWARD_SECONDS * 1000) {
+    nextSong();
+    return;
+  }
+  // Spotify's seek takes seconds, not milliseconds.
+  player.seek(Math.floor(songPosition / 1000) + FORWARD_SECONDS);
 }
 
 // ---------- Interval training ----------
@@ -467,9 +494,7 @@ function setText(element, text) {
 function showSession() {
   const running = session !== null;
   startButton.hidden = running;
-  pauseButton.hidden = !running;
-  skipButton.hidden = !running;
-  stopButton.hidden = !running;
+  sessionControls.hidden = !running;
 
   if (!running) {
     sessionSection.dataset.phase = "";
@@ -494,6 +519,8 @@ function showSession() {
   const isLastInterval = session.phase === "work" && session.setNumber === session.totalSets;
   const nextName = session.phase === "work" ? "rest" : "work";
   setText(skipButton, isLastInterval ? "Skip to finish" : "Skip to " + nextName);
+  // Only a song that has started can jump ahead.
+  forwardButton.disabled = !songStarted;
 }
 
 // ---------- Beeps before work ----------
@@ -675,6 +702,8 @@ intervalSettings.addEventListener("input", showTotalTime);
 startButton.addEventListener("click", startSession);
 pauseButton.addEventListener("click", togglePause);
 skipButton.addEventListener("click", skipInterval);
+nextSongButton.addEventListener("click", nextSong);
+forwardButton.addEventListener("click", skipForward);
 stopButton.addEventListener("click", () => endSession("Workout finished"));
 
 // ---------- Getting ready ----------

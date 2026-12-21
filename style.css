@@ -416,9 +416,55 @@ button:disabled {
   margin: 0 0 0.75rem;
 }
 
+#session[data-phase="work"] .quiet-button {
+  color: var(--on-accent);
+}
+
 #phase {
   font-size: 1.5rem;
   font-weight: 700;
+}
+
+/* ---------- Workout controls ---------- */
+
+.control-group {
+  margin-top: 1rem;
+}
+
+/* Small capitals that name each row of buttons. They take the text colour of
+   the phase, so they stay readable during work. */
+.group-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#session p.group-label {
+  margin: 0 0 0.4rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Pause is the button people need most, so it's the biggest. */
+#pause {
+  min-width: 9rem;
+}
+
+/* A button that looks like a link, for ending the workout early. */
+.quiet-button {
+  margin-top: 1rem;
+  padding: 0.5rem;
+  border: none;
+  background: none;
+  color: inherit;
+  font-weight: 400;
+  text-decoration: underline;
 }
 
 #countdown {

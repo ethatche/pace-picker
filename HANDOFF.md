@@ -5,8 +5,6 @@ Temporary. Delete this file, and the line about it in `CLAUDE.md`, once the step
 ## State
 **Pace Picker is live at https://pacepicker.com.** Everything is committed and pushed.
 
-**Check first: the Spotify player sends no messages.** On 21 December at about 12:45 PM, in the Claude app's browser, the player loaded and showed songs, but neither the "ready" event nor `playback_update` ever arrived, even after `player.play()`. Without "ready", the page never starts music. The live site did the same, though it worked there at 11:06 AM, and the page's code hadn't changed in between. Test on a real browser and a phone. If it's broken there too, check whether Spotify changed its iFrame API.
-
 Done in the last session:
 - **Categories:** Current Hits (Apple's all-genre top 100) and five classics lists replaced the five genres.
 - **Defaults:** Current Hits, 180 BPM, Interval Training, 240 s rest, 60 s work, 6 sets.
@@ -48,5 +46,6 @@ Matches count half-time and double-time songs.
 - **Keep the `CNAME` file**: it holds the custom domain. Squarespace's DNS records are listed in `CLAUDE.md` under Hosting.
 - Git's "LF will be replaced by CRLF" warnings are harmless line-ending notices.
 - On the computer used on 21 December, `gh` wasn't installed, Python was at `C:\Python311\python.exe`, and `full-history` and `mood-picker` weren't in the repository. They may only exist on the computer used earlier, so don't delete that copy.
+- **The Claude app's browser may get no messages from the Spotify player.** On 21 December the player there showed songs but never sent "ready" or `playback_update`, so music didn't start. The owner confirmed the live site played music in their own browser at the same time. Don't treat that as a site bug without checking a real browser.
 - GitHub's command-line tool is signed in as `ethatche` on the earlier computer. Commits use GitHub's private noreply email.
 - The Wi-Fi is set as a Public network, so phones can't reach the local server. Test phones on https://pacepicker.com instead.

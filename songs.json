@@ -1,7 +1,7 @@
 {
   "genres": {
     "Current Hits": {
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "songs": [
         {
           "title": "Choosin' Texas",
@@ -12,11 +12,19 @@
           "spotifyId": "65DbTqJKhbwqYbZ1Okr0rc"
         },
         {
+          "title": "In the Air Tonight",
+          "artist": "Phil Collins",
+          "bpm": 190,
+          "explicit": false,
+          "position": 10,
+          "spotifyId": "18AXbzPzBS8Y3AkgSxzJPb"
+        },
+        {
           "title": "Sign of the Times",
           "artist": "Harry Styles",
           "bpm": 120,
           "explicit": false,
-          "position": 9,
+          "position": 12,
           "spotifyId": "5Ohxk2dO5COHF1krpoPigN"
         },
         {
@@ -24,7 +32,7 @@
           "artist": "Mariah Carey",
           "bpm": 150,
           "explicit": false,
-          "position": 11,
+          "position": 13,
           "spotifyId": "0bYg9bo50gSsH3LtXe2SQn"
         },
         {
@@ -32,31 +40,15 @@
           "artist": "MercyMe",
           "bpm": 111,
           "explicit": false,
-          "position": 13,
+          "position": 16,
           "spotifyId": "1zNkDuAsIpMf9vAMxeZ8Ih"
-        },
-        {
-          "title": "You Raise Me Up",
-          "artist": "Josh Groban",
-          "bpm": 118,
-          "explicit": false,
-          "position": 14,
-          "spotifyId": "1xugsCboIm1yILqpLvH9aD"
-        },
-        {
-          "title": "Same Old Lang Syne",
-          "artist": "Dan Fogelberg",
-          "bpm": 108,
-          "explicit": false,
-          "position": 19,
-          "spotifyId": "0juQNDN4EdiuG97rgKywkF"
         },
         {
           "title": "Snowman",
           "artist": "Sia",
           "bpm": 68,
           "explicit": false,
-          "position": 20,
+          "position": 21,
           "spotifyId": "11uIKMOrINyUX77HWDnLBJ"
         },
         {
@@ -64,399 +56,327 @@
           "artist": "Ella Langley",
           "bpm": 111,
           "explicit": false,
-          "position": 24,
+          "position": 22,
           "spotifyId": "05CjWFAcAlY6O9po6Qwakk"
-        },
-        {
-          "title": "God I'm Just Grateful",
-          "artist": "Elevation Worship & Chandler Moore",
-          "bpm": 144,
-          "explicit": false,
-          "position": 26,
-          "spotifyId": "21od4Ae35Nvx91Qel9gRiw"
-        },
-        {
-          "title": "My Body Isn't Ready",
-          "artist": "sombr",
-          "bpm": 90,
-          "explicit": false,
-          "position": 27,
-          "spotifyId": "79RJg6MqIJlBuedcMqB9F0"
-        },
-        {
-          "title": "Underneath the Tree",
-          "artist": "Kelly Clarkson",
-          "bpm": 160,
-          "explicit": false,
-          "position": 28,
-          "spotifyId": "3nAp4IvdMPPWEH9uuXFFV5"
-        },
-        {
-          "title": "VALHALLA CALLING",
-          "artist": "Ragal Ironbull",
-          "bpm": 93,
-          "explicit": false,
-          "position": 31,
-          "spotifyId": "0fMXHtOEGKJvMJiivwNqnx"
         },
         {
           "title": "Mr. Brightside",
           "artist": "The Killers",
           "bpm": 148,
           "explicit": false,
-          "position": 34,
+          "position": 23,
           "spotifyId": "003vvx7Niy0yvhvHt4a68B"
         },
         {
-          "title": "Been By Now",
-          "artist": "Morgan Wallen",
-          "bpm": 116,
+          "title": "God I'm Just Grateful",
+          "artist": "Elevation Worship & Chandler Moore",
+          "bpm": 144,
           "explicit": false,
-          "position": 36,
-          "spotifyId": "3xwMjQriBVW0OGEvNKo9c0"
+          "position": 24,
+          "spotifyId": "21od4Ae35Nvx91Qel9gRiw"
         },
         {
-          "title": "Back In Black",
-          "artist": "AC/DC",
-          "bpm": 188,
+          "title": "Same Old Lang Syne",
+          "artist": "Dan Fogelberg",
+          "bpm": 108,
           "explicit": false,
-          "position": 40,
-          "spotifyId": "08mG3Y1vljYA6bvDt4Wqkj"
+          "position": 25,
+          "spotifyId": "0juQNDN4EdiuG97rgKywkF"
         },
         {
-          "title": "Jingle Bell Rock",
-          "artist": "Bobby Helms",
-          "bpm": 120,
+          "title": "My Body Isn't Ready",
+          "artist": "sombr",
+          "bpm": 90,
           "explicit": false,
-          "position": 42,
-          "spotifyId": "7vQbuQcyTflfCIOu3Uzzya"
-        },
-        {
-          "title": "I Will Always Love You",
-          "artist": "Whitney Houston",
-          "bpm": 68,
-          "explicit": false,
-          "position": 43,
-          "spotifyId": "4eHbdreAnSOrDDsFfc4Fpm"
-        },
-        {
-          "title": "you look like you love me",
-          "artist": "Ella Langley & Riley Green",
-          "bpm": 129,
-          "explicit": false,
-          "position": 44,
-          "spotifyId": "0y5Ex8oQ8zCH5TQxHUy1Eo"
-        },
-        {
-          "title": "Falling Slowly",
-          "artist": "Glen Hansard & Markéta Irglová",
-          "bpm": 137,
-          "explicit": false,
-          "position": 45,
-          "spotifyId": "6EIVLz5xM1xE29r0OmIkWt"
-        },
-        {
-          "title": "Loving Life Again",
-          "artist": "Ella Langley",
-          "bpm": 100,
-          "explicit": false,
-          "position": 46,
-          "spotifyId": "0n09hxqzKFxW1MBxIjctny"
-        },
-        {
-          "title": "All By Myself",
-          "artist": "Céline Dion",
-          "bpm": 119,
-          "explicit": false,
-          "position": 48,
-          "spotifyId": "0gsl92EMIScPGV1AU35nuD"
-        },
-        {
-          "title": "Man I Need",
-          "artist": "Olivia Dean",
-          "bpm": 119,
-          "explicit": false,
-          "position": 50,
-          "spotifyId": "1qbmS6ep2hbBRaEZFpn7BX"
-        },
-        {
-          "title": "I Have Nothing",
-          "artist": "Whitney Houston",
-          "bpm": 153,
-          "explicit": false,
-          "position": 51,
-          "spotifyId": "31er9IGsfFbwqy1pH4aiTP"
-        },
-        {
-          "title": "Golden",
-          "artist": "HUNTR/X, EJAE, AUDREY NUNA, REI AMI & KPop Demon Hunters Cast",
-          "bpm": 123,
-          "explicit": false,
-          "position": 53,
-          "spotifyId": "1CPZ5BxNNd0n0nF4Orb9JS"
-        },
-        {
-          "title": "In the Air Tonight",
-          "artist": "Phil Collins",
-          "bpm": 190,
-          "explicit": false,
-          "position": 54,
-          "spotifyId": "18AXbzPzBS8Y3AkgSxzJPb"
-        },
-        {
-          "title": "Can't Take My Eyes Off You",
-          "artist": "Frankie Valli",
-          "bpm": 124,
-          "explicit": false,
-          "position": 55,
-          "spotifyId": "0bfvHnWWOeU1U5XeKyVLbW"
-        },
-        {
-          "title": "My Way",
-          "artist": "Frank Sinatra",
-          "bpm": 76,
-          "explicit": false,
-          "position": 56,
-          "spotifyId": "0l7QkGGJ9r39NcscEkiJbw"
-        },
-        {
-          "title": "I Can't Love You Anymore",
-          "artist": "Ella Langley & Morgan Wallen",
-          "bpm": 119,
-          "explicit": false,
-          "position": 58,
-          "spotifyId": "61rwYQu9An4QWrcCUyFUyq"
-        },
-        {
-          "title": "Ordinary",
-          "artist": "Alex Warren",
-          "bpm": 168,
-          "explicit": false,
-          "position": 59,
-          "spotifyId": "2RkZ5LkEzeHGRsmDqKwmaJ"
+          "position": 26,
+          "spotifyId": "79RJg6MqIJlBuedcMqB9F0"
         },
         {
           "title": "UNETHICAL",
           "artist": "Faouzia",
           "bpm": 135,
           "explicit": false,
-          "position": 63,
+          "position": 31,
           "spotifyId": "6QKpHmO41jkd9pTp0FfmHs"
         },
         {
-          "title": "Everything I Own",
-          "artist": "Bread",
-          "bpm": 79,
+          "title": "Been By Now",
+          "artist": "Morgan Wallen",
+          "bpm": 116,
           "explicit": false,
-          "position": 64,
-          "spotifyId": "52VIdyKqp1pJRSyUQaxKUA"
+          "position": 34,
+          "spotifyId": "3xwMjQriBVW0OGEvNKo9c0"
         },
         {
-          "title": "12 to 12",
-          "artist": "sombr",
-          "bpm": 124,
+          "title": "VALHALLA CALLING",
+          "artist": "Ragal Ironbull",
+          "bpm": 93,
           "explicit": false,
-          "position": 66,
-          "spotifyId": "05od2qm2MTSKCHxy1GBp5W"
+          "position": 36,
+          "spotifyId": "0fMXHtOEGKJvMJiivwNqnx"
         },
         {
-          "title": "Feliz Navidad",
-          "artist": "José Feliciano",
-          "bpm": 149,
+          "title": "You Raise Me Up",
+          "artist": "Josh Groban",
+          "bpm": 118,
           "explicit": false,
-          "position": 67,
-          "spotifyId": "0oPdaY4dXtc3ZsaG17V972"
+          "position": 37,
+          "spotifyId": "1xugsCboIm1yILqpLvH9aD"
         },
         {
-          "title": "Empty Words",
-          "artist": "Corey Kent",
-          "bpm": 87,
-          "explicit": false,
-          "position": 68,
-          "spotifyId": "42Zw3Z5xOv7bTV6C6PVwRg"
-        },
-        {
-          "title": "American Pie (Full Length Version)",
-          "artist": "Don Mclean",
-          "bpm": 138,
-          "explicit": false,
-          "position": 69,
-          "spotifyId": "1fDsrQ23eTAVFElUMaf38X"
-        },
-        {
-          "title": "Hard to Say I'm Sorry / Get Away",
-          "artist": "Chicago",
-          "bpm": 141,
-          "explicit": false,
-          "position": 70,
-          "spotifyId": "07TnWCHrFkvF61GzJuLVt0"
-        },
-        {
-          "title": "She's a Lady",
-          "artist": "Tom Jones",
-          "bpm": 120,
-          "explicit": false,
-          "position": 72,
-          "spotifyId": "5JnHzjo25FY1fMQMQVOawB"
-        },
-        {
-          "title": "It's the Most Wonderful Time of the Year",
-          "artist": "Andy Williams",
-          "bpm": 202,
-          "explicit": false,
-          "position": 73,
-          "spotifyId": "1IcR6RlgvDczfvoWJSSY2A"
-        },
-        {
-          "title": "Movin' To The Sun",
-          "artist": "HUGEL, Imael Angel & Ultra Naté",
-          "bpm": 125,
-          "explicit": false,
-          "position": 77,
-          "spotifyId": "4vTsKN15Kqo3Geo9r7FhAN"
-        },
-        {
-          "title": "Don't Stop Believin' (2024 Remaster)",
-          "artist": "Journey",
+          "title": "Man I Need",
+          "artist": "Olivia Dean",
           "bpm": 119,
           "explicit": false,
-          "position": 78,
-          "spotifyId": "77NNZQSqzLNqh2A9JhLRkg"
+          "position": 41,
+          "spotifyId": "1qbmS6ep2hbBRaEZFpn7BX"
         },
         {
-          "title": "Pink Pony Club",
-          "artist": "Chappell Roan",
-          "bpm": 107,
+          "title": "Loving Life Again",
+          "artist": "Ella Langley",
+          "bpm": 100,
           "explicit": false,
-          "position": 81,
-          "spotifyId": "1k2pQc5i348DCHwbn5KTdc"
-        },
-        {
-          "title": "Don't Let the Old Man In",
-          "artist": "Toby Keith",
-          "bpm": 94,
-          "explicit": false,
-          "position": 83,
-          "spotifyId": "4DLSN6f2Cp5eWIa5Vfn9kj"
-        },
-        {
-          "title": "All Caps",
-          "artist": "Madvillain",
-          "bpm": 86,
-          "explicit": true,
-          "position": 84,
-          "spotifyId": "21O0XXPEWPtePt5RMY93Ob"
-        },
-        {
-          "title": "Bring Me to Life",
-          "artist": "Evanescence",
-          "bpm": 95,
-          "explicit": false,
-          "position": 85,
-          "spotifyId": "0COqiPhxzoWICwFCS4eZcp"
-        },
-        {
-          "title": "Carol of the Bells",
-          "artist": "John Williams",
-          "bpm": 154,
-          "explicit": false,
-          "position": 86,
-          "spotifyId": "0oEBvSzYp0aS7Obdus1RGm"
+          "position": 45,
+          "spotifyId": "0n09hxqzKFxW1MBxIjctny"
         },
         {
           "title": "Fade into You",
           "artist": "Mazzy Star",
           "bpm": 157,
           "explicit": false,
-          "position": 87,
+          "position": 48,
           "spotifyId": "1LzNfuep1bnAUR9skqdHCK"
         },
         {
-          "title": "Billie Jean",
-          "artist": "Michael Jackson",
-          "bpm": 117,
+          "title": "Can't Take My Eyes Off You",
+          "artist": "Frankie Valli",
+          "bpm": 124,
           "explicit": false,
-          "position": 94,
-          "spotifyId": "5ChkMS8OtdzJeqyybCc9R5"
+          "position": 50,
+          "spotifyId": "0bfvHnWWOeU1U5XeKyVLbW"
         },
         {
-          "title": "Hemorrhage (In My Hands)",
-          "artist": "Fuel",
-          "bpm": 152,
+          "title": "Back In Black",
+          "artist": "AC/DC",
+          "bpm": 188,
           "explicit": false,
-          "position": 96,
-          "spotifyId": "1sjrDQXqAa9V07FjKIlAQ4"
+          "position": 51,
+          "spotifyId": "08mG3Y1vljYA6bvDt4Wqkj"
+        },
+        {
+          "title": "Thunderstruck",
+          "artist": "AC/DC",
+          "bpm": 134,
+          "explicit": false,
+          "position": 53,
+          "spotifyId": "57bgtoPSgt236HzfBOd8kj"
         },
         {
           "title": "So Easy (To Fall In Love)",
           "artist": "Olivia Dean",
           "bpm": 140,
           "explicit": false,
-          "position": 97,
+          "position": 55,
           "spotifyId": "6sGIMrtIzQjdzNndVxe397"
+        },
+        {
+          "title": "I Can't Love You Anymore",
+          "artist": "Ella Langley & Morgan Wallen",
+          "bpm": 119,
+          "explicit": false,
+          "position": 56,
+          "spotifyId": "61rwYQu9An4QWrcCUyFUyq"
+        },
+        {
+          "title": "Empty Words",
+          "artist": "Corey Kent",
+          "bpm": 87,
+          "explicit": false,
+          "position": 58,
+          "spotifyId": "42Zw3Z5xOv7bTV6C6PVwRg"
+        },
+        {
+          "title": "you look like you love me",
+          "artist": "Ella Langley & Riley Green",
+          "bpm": 129,
+          "explicit": false,
+          "position": 60,
+          "spotifyId": "0y5Ex8oQ8zCH5TQxHUy1Eo"
+        },
+        {
+          "title": "Underneath the Tree",
+          "artist": "Kelly Clarkson",
+          "bpm": 160,
+          "explicit": false,
+          "position": 61,
+          "spotifyId": "3nAp4IvdMPPWEH9uuXFFV5"
+        },
+        {
+          "title": "Ordinary",
+          "artist": "Alex Warren",
+          "bpm": 168,
+          "explicit": false,
+          "position": 65,
+          "spotifyId": "2RkZ5LkEzeHGRsmDqKwmaJ"
+        },
+        {
+          "title": "Kingdom of Fear",
+          "artist": "Cameron Whitcomb",
+          "bpm": 133,
+          "explicit": false,
+          "position": 68,
+          "spotifyId": "1J2ES4uvWeKEBBzE4W1N4w"
+        },
+        {
+          "title": "Take Me Home (2016 Remastered)",
+          "artist": "Phil Collins",
+          "bpm": 119,
+          "explicit": false,
+          "position": 70,
+          "spotifyId": "2s6wCS3vDZFPY9NOTlPXJZ"
+        },
+        {
+          "title": "Golden",
+          "artist": "HUNTR/X, EJAE, AUDREY NUNA, REI AMI & KPop Demon Hunters Cast",
+          "bpm": 123,
+          "explicit": false,
+          "position": 72,
+          "spotifyId": "1CPZ5BxNNd0n0nF4Orb9JS"
+        },
+        {
+          "title": "12 to 12",
+          "artist": "sombr",
+          "bpm": 124,
+          "explicit": false,
+          "position": 74,
+          "spotifyId": "05od2qm2MTSKCHxy1GBp5W"
+        },
+        {
+          "title": "Unwritten",
+          "artist": "Natasha Bedingfield",
+          "bpm": 100,
+          "explicit": false,
+          "position": 76,
+          "spotifyId": "3U5JVgI2x4rDyHGObzJfNf"
+        },
+        {
+          "title": "Don't Stop Believin' (2024 Remaster)",
+          "artist": "Journey",
+          "bpm": 119,
+          "explicit": false,
+          "position": 77,
+          "spotifyId": "77NNZQSqzLNqh2A9JhLRkg"
+        },
+        {
+          "title": "Movin' To The Sun",
+          "artist": "HUGEL, Imael Angel & Ultra Naté",
+          "bpm": 125,
+          "explicit": false,
+          "position": 80,
+          "spotifyId": "4vTsKN15Kqo3Geo9r7FhAN"
+        },
+        {
+          "title": "Jingle Bell Rock",
+          "artist": "Bobby Helms",
+          "bpm": 120,
+          "explicit": false,
+          "position": 82,
+          "spotifyId": "7vQbuQcyTflfCIOu3Uzzya"
+        },
+        {
+          "title": "Hemorrhage (In My Hands)",
+          "artist": "Fuel",
+          "bpm": 152,
+          "explicit": false,
+          "position": 83,
+          "spotifyId": "1sjrDQXqAa9V07FjKIlAQ4"
         },
         {
           "title": "Mr. Know It All",
           "artist": "Teddy Swims",
           "bpm": 126,
           "explicit": false,
-          "position": 98,
+          "position": 84,
           "spotifyId": "0Jvnkgz2jtgEEhb2IaHWJP"
         },
         {
-          "title": "Stairway to Heaven",
-          "artist": "Led Zeppelin",
-          "bpm": 82,
+          "title": "American Pie (Full Length Version)",
+          "artist": "Don Mclean",
+          "bpm": 138,
           "explicit": false,
-          "position": 99,
-          "spotifyId": "5CQ30WqJwcep0pYcV4AMNc"
+          "position": 85,
+          "spotifyId": "1fDsrQ23eTAVFElUMaf38X"
+        },
+        {
+          "title": "Everything I Own",
+          "artist": "Bread",
+          "bpm": 79,
+          "explicit": false,
+          "position": 86,
+          "spotifyId": "52VIdyKqp1pJRSyUQaxKUA"
+        },
+        {
+          "title": "I Have Nothing",
+          "artist": "Whitney Houston",
+          "bpm": 153,
+          "explicit": false,
+          "position": 88,
+          "spotifyId": "31er9IGsfFbwqy1pH4aiTP"
+        },
+        {
+          "title": "Don't Close Your Eyes",
+          "artist": "Keith Whitley",
+          "bpm": 78,
+          "explicit": false,
+          "position": 90,
+          "spotifyId": "7J9ARWRkMtXMYeF8RxJEjn"
         },
         {
           "title": "Dreams",
           "artist": "Fleetwood Mac",
           "bpm": 120,
           "explicit": false,
-          "position": 100,
+          "position": 92,
           "spotifyId": "0ofHAoxe9vBkTCp2UQIavz"
-        },
-        {
-          "title": "Joy.",
-          "artist": "RAYE, Absolutely & Amma",
-          "bpm": 140,
-          "explicit": false,
-          "position": 101,
-          "spotifyId": "5CKbUv7zkOdf8X2602qgei"
         },
         {
           "title": "I Just Might",
           "artist": "Bruno Mars",
           "bpm": 103,
           "explicit": false,
-          "position": 103,
+          "position": 95,
           "spotifyId": "12bYYQaLqHliSXvRIYlq8G"
         },
         {
-          "title": "WHERE IS MY HUSBAND!",
-          "artist": "RAYE",
-          "bpm": 116,
+          "title": "I Can Only Imagine",
+          "artist": "MercyMe",
+          "bpm": 160,
           "explicit": false,
-          "position": 106,
-          "spotifyId": "55lijDD6OAjLFFUHU9tcDm"
+          "position": 96,
+          "spotifyId": "1G5S1rEr4L57ftizRHcYDP"
         },
         {
-          "title": "Beautiful Things",
-          "artist": "Benson Boone",
-          "bpm": 105,
+          "title": "A Bar Song (Tipsy)",
+          "artist": "Shaboozey",
+          "bpm": 81,
+          "explicit": true,
+          "position": 97,
+          "spotifyId": "2FQrifJ1N335Ljm3TjTVVf"
+        },
+        {
+          "title": "Hotel California",
+          "artist": "Eagles",
+          "bpm": 147,
           "explicit": false,
-          "position": 107,
-          "spotifyId": "2bz3OQJadMe47jwy8uik0h"
+          "position": 99,
+          "spotifyId": "40riOy7x9W7GXjyGp4pjAv"
         },
         {
           "title": "Midnight Sun",
           "artist": "Zara Larsson",
           "bpm": 151,
           "explicit": false,
-          "position": 110,
+          "position": 106,
           "spotifyId": "37UCSVSqiPGdR1DijOFyYY"
         },
         {
@@ -464,111 +384,151 @@
           "artist": "Taylor Swift",
           "bpm": 124,
           "explicit": false,
-          "position": 112,
+          "position": 107,
           "spotifyId": "31TXxq8gfgYyrYClnYY48m"
-        },
-        {
-          "title": "Risk It All",
-          "artist": "Bruno Mars",
-          "bpm": 172,
-          "explicit": false,
-          "position": 113,
-          "spotifyId": "1gHrhVXXWsKpTtyJCdVmLe"
-        },
-        {
-          "title": "Great Expectation",
-          "artist": "SIENNA SPIRO",
-          "bpm": 75,
-          "explicit": false,
-          "position": 115,
-          "spotifyId": "5YcC8NpP56X2qQIEek9XVA"
         },
         {
           "title": "hate that i made you love me",
           "artist": "Ariana Grande",
           "bpm": 96,
           "explicit": false,
-          "position": 117,
+          "position": 108,
           "spotifyId": "2HhRoFkJ6ejaTQmKKrgmhe"
-        },
-        {
-          "title": "American Girls",
-          "artist": "Harry Styles",
-          "bpm": 101,
-          "explicit": false,
-          "position": 118,
-          "spotifyId": "7gtG45ieyQzKtNKobfLd49"
-        },
-        {
-          "title": "Opalite",
-          "artist": "Taylor Swift",
-          "bpm": 125,
-          "explicit": false,
-          "position": 119,
-          "spotifyId": "3yWuTOYDztXjZxdE2cIRUa"
         },
         {
           "title": "Coming Up Roses",
           "artist": "Harry Styles",
           "bpm": 176,
           "explicit": false,
-          "position": 120,
+          "position": 109,
           "spotifyId": "0QPdjsMOUhwouq1NS3HwfQ"
+        },
+        {
+          "title": "Risk It All",
+          "artist": "Bruno Mars",
+          "bpm": 172,
+          "explicit": false,
+          "position": 111,
+          "spotifyId": "1gHrhVXXWsKpTtyJCdVmLe"
+        },
+        {
+          "title": "Beautiful Things",
+          "artist": "Benson Boone",
+          "bpm": 105,
+          "explicit": false,
+          "position": 114,
+          "spotifyId": "2bz3OQJadMe47jwy8uik0h"
         },
         {
           "title": "Die With A Smile",
           "artist": "Lady Gaga & Bruno Mars",
           "bpm": 158,
           "explicit": false,
-          "position": 121,
+          "position": 116,
           "spotifyId": "2plbrEY59IikOBgBGLjaoe"
+        },
+        {
+          "title": "A Couple Minutes",
+          "artist": "Olivia Dean",
+          "bpm": 125,
+          "explicit": false,
+          "position": 117,
+          "spotifyId": "312z6PZ8wwREck8613PkJk"
         },
         {
           "title": "drop dead",
           "artist": "Olivia Rodrigo",
           "bpm": 130,
           "explicit": false,
-          "position": 122,
+          "position": 118,
           "spotifyId": "2S8BKgL5wxNLNdPZgZzQwH"
+        },
+        {
+          "title": "Joy.",
+          "artist": "RAYE, Absolutely & Amma",
+          "bpm": 140,
+          "explicit": false,
+          "position": 120,
+          "spotifyId": "5CKbUv7zkOdf8X2602qgei"
+        },
+        {
+          "title": "WHERE IS MY HUSBAND!",
+          "artist": "RAYE",
+          "bpm": 116,
+          "explicit": false,
+          "position": 121,
+          "spotifyId": "55lijDD6OAjLFFUHU9tcDm"
+        },
+        {
+          "title": "Great Expectation",
+          "artist": "SIENNA SPIRO",
+          "bpm": 75,
+          "explicit": false,
+          "position": 122,
+          "spotifyId": "5YcC8NpP56X2qQIEek9XVA"
+        },
+        {
+          "title": "American Girls",
+          "artist": "Harry Styles",
+          "bpm": 101,
+          "explicit": false,
+          "position": 123,
+          "spotifyId": "7gtG45ieyQzKtNKobfLd49"
         },
         {
           "title": "Animal",
           "artist": "KATSEYE",
           "bpm": 150,
           "explicit": false,
-          "position": 126,
+          "position": 124,
           "spotifyId": "3ouNEk0tv5TTi8VWMe1xbX"
         },
         {
-          "title": "Flowers",
-          "artist": "Miley Cyrus",
-          "bpm": 118,
+          "title": "Opalite",
+          "artist": "Taylor Swift",
+          "bpm": 125,
           "explicit": false,
-          "position": 127,
-          "spotifyId": "7DSAEUvxU8FajXtRloy8M0"
+          "position": 129,
+          "spotifyId": "3yWuTOYDztXjZxdE2cIRUa"
         },
         {
-          "title": "APT.",
-          "artist": "ROSÉ & Bruno Mars",
-          "bpm": 149,
+          "title": "The Door",
+          "artist": "Teddy Swims",
+          "bpm": 128,
           "explicit": false,
-          "position": 128,
-          "spotifyId": "5vNRhkKd0yEAg8suGBpjeY"
+          "position": 131,
+          "spotifyId": "04rlY2q1ErgmSdnBPs0HRN"
+        },
+        {
+          "title": "Training Season",
+          "artist": "Dua Lipa",
+          "bpm": 123,
+          "explicit": false,
+          "position": 132,
+          "spotifyId": "26c4jHYJ2jdNzCJzEmVIkU"
         },
         {
           "title": "Love Has Gone (feat. Jess Glynne)",
           "artist": "Alok, ALTA & Robert Falcon",
           "bpm": 142,
           "explicit": false,
-          "position": 134,
+          "position": 143,
           "spotifyId": "2KUAdU39pNYHy0zHnr8xHd"
+        },
+        {
+          "title": "Where You Are",
+          "artist": "John Summit & HAYLA",
+          "bpm": 126,
+          "explicit": false,
+          "position": 145,
+          "spotifyId": "3pUz2qJe5nqZemi3hhIxMk"
         },
         {
           "title": "Until the Morning",
           "artist": "MPH",
           "bpm": 135,
           "explicit": false,
-          "position": 142,
+          "position": 149,
           "spotifyId": "2x1BzGLwOP0JHLtZ6XUrcw"
         },
         {
@@ -576,7 +536,7 @@
           "artist": "Topic, Fireboy DML & Nico Santos",
           "bpm": 120,
           "explicit": false,
-          "position": 144,
+          "position": 150,
           "spotifyId": "3hH3ypxqE0JwYq4mfyYmlD"
         },
         {
@@ -584,136 +544,80 @@
           "artist": "Marc Rebillet",
           "bpm": 140,
           "explicit": true,
-          "position": 146,
+          "position": 157,
           "spotifyId": "7L1pVDaAATmhv0swJh1B56"
+        },
+        {
+          "title": "Bass Down Low",
+          "artist": "Whethan & DEV",
+          "bpm": 113,
+          "explicit": false,
+          "position": 176,
+          "spotifyId": "4Xf7EL8G6FRYwvJADl0nf4"
+        },
+        {
+          "title": "LIGHTS GO OUT",
+          "artist": "John Summit",
+          "bpm": 144,
+          "explicit": true,
+          "position": 180,
+          "spotifyId": "2iyMHe42Q6bY0mKp29KaHw"
         },
         {
           "title": "New Religion",
           "artist": "Bebe Rexha & Faithless",
           "bpm": 128,
           "explicit": false,
-          "position": 150,
+          "position": 182,
           "spotifyId": "2Lb9ww5vZAnveWnrFQfAKR"
-        },
-        {
-          "title": "Where You Are",
-          "artist": "John Summit & HAYLA",
-          "bpm": 126,
-          "explicit": false,
-          "position": 157,
-          "spotifyId": "3pUz2qJe5nqZemi3hhIxMk"
         },
         {
           "title": "No Broke Boys",
           "artist": "Disco Lines & Tinashe",
           "bpm": 131,
           "explicit": true,
-          "position": 162,
+          "position": 185,
           "spotifyId": "3cZajhyr8LmtPfHZ9296tj"
-        },
-        {
-          "title": "Back On 74",
-          "artist": "Jungle",
-          "bpm": 146,
-          "explicit": false,
-          "position": 168,
-          "spotifyId": "19kHhX6f6EfLU7rcO3RqjO"
-        },
-        {
-          "title": "Your Phone Ringing (Pick up Your Phone Big Boy)",
-          "artist": "John Touch",
-          "bpm": 126,
-          "explicit": false,
-          "position": 173,
-          "spotifyId": "3ip6yB9GOJAV827QWP44eu"
-        },
-        {
-          "title": "Better Off (Alone, Pt. III)",
-          "artist": "Alan Walker, Dash Berlin & Vikkstar",
-          "bpm": 130,
-          "explicit": false,
-          "position": 176,
-          "spotifyId": "0SML6wWerD0yI2Xd4OUC1R"
         },
         {
           "title": "Freakin’ Out",
           "artist": "Dexter and The Moonrocks",
           "bpm": 124,
           "explicit": false,
-          "position": 177,
+          "position": 186,
           "spotifyId": "27uVDSmTHBbQ148konTkt8"
-        },
-        {
-          "title": "Awaken",
-          "artist": "Breaking Benjamin",
-          "bpm": 97,
-          "explicit": false,
-          "position": 179,
-          "spotifyId": "7hr0WyhqQxrK3SQ9ZQxjTu"
-        },
-        {
-          "title": "Kingdom of Fear",
-          "artist": "Cameron Whitcomb",
-          "bpm": 133,
-          "explicit": false,
-          "position": 185,
-          "spotifyId": "1J2ES4uvWeKEBBzE4W1N4w"
         },
         {
           "title": "Be By You",
           "artist": "Luke Combs",
           "bpm": 94,
           "explicit": false,
-          "position": 187,
-          "spotifyId": "67Ar9BnEeB5FU5vQBYhbGe"
-        },
-        {
-          "title": "A Bar Song (Tipsy)",
-          "artist": "Shaboozey",
-          "bpm": 81,
-          "explicit": true,
-          "position": 190,
-          "spotifyId": "2FQrifJ1N335Ljm3TjTVVf"
-        },
-        {
-          "title": "I'm The Problem",
-          "artist": "Morgan Wallen",
-          "bpm": 92,
-          "explicit": false,
-          "position": 192,
-          "spotifyId": "3HlWVKwU0JqJXqJK9DWHnZ"
-        },
-        {
-          "title": "String By",
-          "artist": "Mack Geiger",
-          "bpm": 95,
-          "explicit": false,
           "position": 193,
-          "spotifyId": "4eKboSkfneEWs7JzWHbvQW"
-        },
-        {
-          "title": "Dandelion",
-          "artist": "Ella Langley",
-          "bpm": 138,
-          "explicit": false,
-          "position": 197,
-          "spotifyId": "7FudQLDIYCX6F7ruexVn2X"
-        },
-        {
-          "title": "weren't for the wind",
-          "artist": "Ella Langley",
-          "bpm": 152,
-          "explicit": false,
-          "position": 199,
-          "spotifyId": "2A22iI0x4EYAVXNpKPhNEM"
+          "spotifyId": "67Ar9BnEeB5FU5vQBYhbGe"
         },
         {
           "title": "Bottom Of Your Boots",
           "artist": "Ella Langley",
           "bpm": 109,
           "explicit": false,
-          "position": 200,
+          "position": 194,
           "spotifyId": "50StDILJvQV1ULsro62kQb"
+        },
+        {
+          "title": "Dandelion",
+          "artist": "Ella Langley",
+          "bpm": 138,
+          "explicit": false,
+          "position": 195,
+          "spotifyId": "7FudQLDIYCX6F7ruexVn2X"
+        },
+        {
+          "title": "Good News",
+          "artist": "Shaboozey",
+          "bpm": 162,
+          "explicit": false,
+          "position": 197,
+          "spotifyId": "54p6vNJwGkt4FTaM8SCsxt"
         },
         {
           "title": "Another Drink",
@@ -724,27 +628,43 @@
           "spotifyId": "3OeZBIb1CsV2rrNNVeiglf"
         },
         {
-          "title": "Good News",
-          "artist": "Shaboozey",
-          "bpm": 162,
+          "title": "String By",
+          "artist": "Mack Geiger",
+          "bpm": 95,
           "explicit": false,
           "position": 205,
-          "spotifyId": "54p6vNJwGkt4FTaM8SCsxt"
+          "spotifyId": "4eKboSkfneEWs7JzWHbvQW"
         },
         {
-          "title": "Last Night",
+          "title": "I'm The Problem",
           "artist": "Morgan Wallen",
-          "bpm": 204,
-          "explicit": true,
-          "position": 206,
-          "spotifyId": "7K3BhSpAxZBznislvUMVtn"
+          "bpm": 92,
+          "explicit": false,
+          "position": 208,
+          "spotifyId": "3HlWVKwU0JqJXqJK9DWHnZ"
+        },
+        {
+          "title": "Take Me Back (Leave Me There)",
+          "artist": "Cody Johnson",
+          "bpm": 90,
+          "explicit": false,
+          "position": 211,
+          "spotifyId": "3eZcmEO0X0nsfV8E3NZelo"
+        },
+        {
+          "title": "Let Him In Anyway",
+          "artist": "Blake Shelton",
+          "bpm": 128,
+          "explicit": false,
+          "position": 213,
+          "spotifyId": "0Inv68QN5D9ir2Z2vYAMY1"
         },
         {
           "title": "I Got Better",
           "artist": "Morgan Wallen",
           "bpm": 85,
           "explicit": false,
-          "position": 209,
+          "position": 215,
           "spotifyId": "4gfrYDtaRmp6HPvN80V2ob"
         },
         {
@@ -752,40 +672,8 @@
           "artist": "Riley Green",
           "bpm": 198,
           "explicit": false,
-          "position": 210,
+          "position": 218,
           "spotifyId": "1osfLqL6L2iQsirRf83ded"
-        },
-        {
-          "title": "Don't Mind If I Do (feat. Ella Langley)",
-          "artist": "Riley Green",
-          "bpm": 88,
-          "explicit": false,
-          "position": 211,
-          "spotifyId": "1FHIZknONrV2c20w0x5AVG"
-        },
-        {
-          "title": "Bet On That",
-          "artist": "Blake Whiten",
-          "bpm": 156,
-          "explicit": false,
-          "position": 215,
-          "spotifyId": "0Cfw9LiguVwvmB4tG0xsvc"
-        },
-        {
-          "title": "The Dance",
-          "artist": "Garth Brooks Tribute",
-          "bpm": 134,
-          "explicit": false,
-          "position": 216,
-          "spotifyId": "2vnVgXT1kgA5l64IS9GjVj"
-        },
-        {
-          "title": "Just In Case",
-          "artist": "Morgan Wallen",
-          "bpm": 146,
-          "explicit": false,
-          "position": 217,
-          "spotifyId": "5z0LSDpPpGwc2ZyJHpsE3J"
         },
         {
           "title": "Horseback",
@@ -796,108 +684,108 @@
           "spotifyId": "4mhqz7RfZ4MfRa00jEPA5Y"
         },
         {
-          "title": "Take Me Back (Leave Me There)",
-          "artist": "Cody Johnson",
-          "bpm": 90,
+          "title": "Just In Case",
+          "artist": "Morgan Wallen",
+          "bpm": 146,
+          "explicit": false,
+          "position": 221,
+          "spotifyId": "5z0LSDpPpGwc2ZyJHpsE3J"
+        },
+        {
+          "title": "Don't Mind If I Do (feat. Ella Langley)",
+          "artist": "Riley Green",
+          "bpm": 88,
           "explicit": false,
           "position": 222,
-          "spotifyId": "3eZcmEO0X0nsfV8E3NZelo"
+          "spotifyId": "1FHIZknONrV2c20w0x5AVG"
         },
         {
-          "title": "Move On",
-          "artist": "Kevin Powers & Shaboozey",
-          "bpm": 124,
+          "title": "weren't for the wind",
+          "artist": "Ella Langley",
+          "bpm": 152,
           "explicit": false,
           "position": 223,
-          "spotifyId": "2jo7RsXd2f4TCA7N3mbMZC"
-        },
-        {
-          "title": "Water At A Wedding",
-          "artist": "Greylan James",
-          "bpm": 124,
-          "explicit": false,
-          "position": 225,
-          "spotifyId": "5zdE8o0nSfyy6Zq87hb5c8"
-        },
-        {
-          "title": "Anytime Soon",
-          "artist": "Jason Aldean",
-          "bpm": 106,
-          "explicit": false,
-          "position": 226,
-          "spotifyId": "3IC48D3MHkwMTXmbfAe1Jl"
+          "spotifyId": "2A22iI0x4EYAVXNpKPhNEM"
         },
         {
           "title": "Rethink Some Things",
           "artist": "Luke Combs",
           "bpm": 88,
           "explicit": false,
-          "position": 230,
+          "position": 226,
           "spotifyId": "5LNgnMLXaoG9KRkL47KlZu"
         },
         {
-          "title": "Let Him In Anyway",
-          "artist": "Blake Shelton",
-          "bpm": 128,
-          "explicit": false,
-          "position": 233,
-          "spotifyId": "0Inv68QN5D9ir2Z2vYAMY1"
-        },
-        {
-          "title": "Days Like These",
-          "artist": "Luke Combs",
-          "bpm": 136,
-          "explicit": false,
-          "position": 235,
-          "spotifyId": "5E2y5TSb2RJNCO01QjkgLf"
+          "title": "Last Night",
+          "artist": "Morgan Wallen",
+          "bpm": 204,
+          "explicit": true,
+          "position": 227,
+          "spotifyId": "7K3BhSpAxZBznislvUMVtn"
         },
         {
           "title": "Don't We",
           "artist": "Morgan Wallen",
           "bpm": 133,
           "explicit": false,
-          "position": 237,
+          "position": 228,
           "spotifyId": "7quUr3mlWKcQuBRfl6g5Sn"
         },
         {
-          "title": "Where the Wild Things Are",
-          "artist": "Luke Combs",
-          "bpm": 117,
+          "title": "Move On",
+          "artist": "Kevin Powers & Shaboozey",
+          "bpm": 124,
+          "explicit": false,
+          "position": 229,
+          "spotifyId": "2jo7RsXd2f4TCA7N3mbMZC"
+        },
+        {
+          "title": "The Fall",
+          "artist": "Cody Johnson",
+          "bpm": 79,
+          "explicit": false,
+          "position": 236,
+          "spotifyId": "4QpuZ1Qbcd11aOtY1kGMRg"
+        },
+        {
+          "title": "I Ain't Comin' Back",
+          "artist": "Morgan Wallen & Post Malone",
+          "bpm": 200,
           "explicit": false,
           "position": 240,
-          "spotifyId": "0eBFgRxyVSeuT4iyrbukdn"
-        },
-        {
-          "title": "I Remember Everything (feat. Kacey Musgraves)",
-          "artist": "Zach Bryan",
-          "bpm": 78,
-          "explicit": false,
-          "position": 241,
-          "spotifyId": "01EEshU6hbz30gcUsPifRf"
-        },
-        {
-          "title": "LET 'EM KNOW",
-          "artist": "T.I.",
-          "bpm": 84,
-          "explicit": true,
-          "position": 243,
-          "spotifyId": "2bEJzpYXKavRGhdqF6n2MX"
-        },
-        {
-          "title": "Janice STFU",
-          "artist": "Drake",
-          "bpm": 126,
-          "explicit": true,
-          "position": 245,
-          "spotifyId": "514joG57v4yKTsfQmz7stz"
+          "spotifyId": "1BDLD4c07q0bmq2VCRsXoE"
         },
         {
           "title": "Not Like Us",
           "artist": "Kendrick Lamar",
           "bpm": 101,
           "explicit": true,
-          "position": 251,
+          "position": 246,
           "spotifyId": "6AI3ezQ4o3HUoP6Dhudph3"
+        },
+        {
+          "title": "Janice STFU",
+          "artist": "Drake",
+          "bpm": 126,
+          "explicit": true,
+          "position": 247,
+          "spotifyId": "514joG57v4yKTsfQmz7stz"
+        },
+        {
+          "title": "LET 'EM KNOW",
+          "artist": "T.I.",
+          "bpm": 84,
+          "explicit": true,
+          "position": 248,
+          "spotifyId": "2bEJzpYXKavRGhdqF6n2MX"
+        },
+        {
+          "title": "Hell At Night",
+          "artist": "BigXthaPlug & Ella Langley",
+          "bpm": 150,
+          "explicit": false,
+          "position": 251,
+          "spotifyId": "6r1lboTadi5swMquaAWDzh"
         },
         {
           "title": "Dead Fresh",
@@ -908,52 +796,28 @@
           "spotifyId": "7dn3TaRmwPjeGghO23LB0H"
         },
         {
-          "title": "Hell At Night",
-          "artist": "BigXthaPlug & Ella Langley",
-          "bpm": 150,
-          "explicit": false,
-          "position": 256,
-          "spotifyId": "6r1lboTadi5swMquaAWDzh"
-        },
-        {
           "title": "The Largest",
           "artist": "BigXthaPlug",
           "bpm": 131,
           "explicit": true,
-          "position": 259,
+          "position": 266,
           "spotifyId": "3neOwym9kfYsM1QWaR77C1"
-        },
-        {
-          "title": "WE ON GO",
-          "artist": "BIA",
-          "bpm": 131,
-          "explicit": false,
-          "position": 261,
-          "spotifyId": "01vCzM84c5JLSkG2iXC9VZ"
-        },
-        {
-          "title": "Ever Since U Left Me (I Went Deaf)",
-          "artist": "French Montana & Max B",
-          "bpm": 107,
-          "explicit": true,
-          "position": 268,
-          "spotifyId": "5ehgf6op0j2sE4lqjiTkMY"
         },
         {
           "title": "All The Way",
           "artist": "BigXthaPlug & Bailey Zimmerman",
           "bpm": 135,
           "explicit": true,
-          "position": 269,
+          "position": 268,
           "spotifyId": "73kIKvg65QWieOKXIwyLJP"
         },
         {
-          "title": "Dracula (with JENNIE)",
-          "artist": "Tame Impala",
-          "bpm": 115,
-          "explicit": true,
-          "position": 272,
-          "spotifyId": "709ZIqPHyFOpx2QdjmeWAM"
+          "title": "WE ON GO",
+          "artist": "BIA",
+          "bpm": 131,
+          "explicit": false,
+          "position": 269,
+          "spotifyId": "01vCzM84c5JLSkG2iXC9VZ"
         },
         {
           "title": "back to friends",
@@ -968,87 +832,103 @@
           "artist": "Tame Impala",
           "bpm": 83,
           "explicit": true,
-          "position": 277,
+          "position": 275,
           "spotifyId": "7bxaFZ1O3cHkgLKMsdC3xR"
+        },
+        {
+          "title": "Dracula",
+          "artist": "Tame Impala",
+          "bpm": 115,
+          "explicit": true,
+          "position": 276,
+          "spotifyId": "709ZIqPHyFOpx2QdjmeWAM"
         },
         {
           "title": "Starburster",
           "artist": "Fontaines D.C.",
           "bpm": 98,
           "explicit": true,
-          "position": 278,
+          "position": 281,
           "spotifyId": "09ttHg3ZNVgDlYBZa1ZBw0"
-        },
-        {
-          "title": "The Great Divide",
-          "artist": "Noah Kahan",
-          "bpm": 81,
-          "explicit": true,
-          "position": 280,
-          "spotifyId": "77zqs8ucHCSk5jh9TYec4b"
         },
         {
           "title": "Rein Me In",
           "artist": "Sam Fender & Olivia Dean",
           "bpm": 124,
           "explicit": true,
-          "position": 283,
+          "position": 282,
           "spotifyId": "5Mq63YSs7vGy71ZPisNJF6"
+        },
+        {
+          "title": "The Great Divide",
+          "artist": "Noah Kahan",
+          "bpm": 81,
+          "explicit": true,
+          "position": 283,
+          "spotifyId": "77zqs8ucHCSk5jh9TYec4b"
         },
         {
           "title": "End of Beginning",
           "artist": "Djo",
           "bpm": 160,
           "explicit": false,
-          "position": 285,
+          "position": 284,
           "spotifyId": "3qhlB30KknSejmIvZZLjOD"
-        },
-        {
-          "title": "The Sun Will Never Settle",
-          "artist": "Kingfishr",
-          "bpm": 109,
-          "explicit": false,
-          "position": 286,
-          "spotifyId": "3LRxzySEqoYRmv3evonDmg"
         },
         {
           "title": "Too Sweet",
           "artist": "Hozier",
           "bpm": 117,
           "explicit": false,
-          "position": 287,
+          "position": 286,
           "spotifyId": "19XpFsce28aByvCC4g89tJ"
+        },
+        {
+          "title": "The Sun Will Never Settle",
+          "artist": "Kingfishr",
+          "bpm": 109,
+          "explicit": false,
+          "position": 287,
+          "spotifyId": "3LRxzySEqoYRmv3evonDmg"
+        },
+        {
+          "title": "Earrings",
+          "artist": "Malcolm Todd",
+          "bpm": 80,
+          "explicit": false,
+          "position": 288,
+          "spotifyId": "0eAuGrXyGFYwur9ARUe7LJ"
         },
         {
           "title": "BIRDS OF A FEATHER",
           "artist": "Billie Eilish",
           "bpm": 105,
           "explicit": false,
-          "position": 288,
+          "position": 289,
           "spotifyId": "6dOtVTDdiauQNBQEDOtlAB"
-        },
-        {
-          "title": "Drag Path",
-          "artist": "twenty one pilots",
-          "bpm": 190,
-          "explicit": false,
-          "position": 294,
-          "spotifyId": "1hh2ON4FR6f6bCse2Yo9dM"
         },
         {
           "title": "Here",
           "artist": "Mumford & Sons & Chris Stapleton",
           "bpm": 156,
           "explicit": false,
-          "position": 295,
+          "position": 290,
           "spotifyId": "3vacuoRYIAFTu0CsnBIcL7"
+        },
+        {
+          "title": "Messy",
+          "artist": "Lola Young",
+          "bpm": 111,
+          "explicit": true,
+          "position": 292,
+          "spotifyId": "3SKH53SPQbEnZR4cJPVaz2"
         },
         {
           "title": "Zombie",
           "artist": "YUNGBLUD",
           "bpm": 160,
           "explicit": false,
-          "position": 296,
+          "position": 295,
           "spotifyId": "3MWnkk6VCIuaqaRkqKUehB"
         },
         {
@@ -1056,48 +936,24 @@
           "artist": "Noah Kahan & Hozier",
           "bpm": 121,
           "explicit": true,
-          "position": 297,
+          "position": 298,
           "spotifyId": "4O2rRsoSPb5aN7N3tG6Y3v"
         },
         {
-          "title": "WILDFLOWER",
-          "artist": "Billie Eilish",
-          "bpm": 148,
+          "title": "White Keys",
+          "artist": "Dominic Fike",
+          "bpm": 82,
           "explicit": false,
-          "position": 298,
-          "spotifyId": "3QaPy1KgI7nu9FJEQUgn6h"
-        },
-        {
-          "title": "Meet you at the Graveyard",
-          "artist": "Cleffy",
-          "bpm": 145,
-          "explicit": true,
-          "position": 299,
-          "spotifyId": "2vXSHAPCNpWZ7DNFDkEDMz"
-        },
-        {
-          "title": "Earrings",
-          "artist": "Malcolm Todd",
-          "bpm": 80,
-          "explicit": false,
-          "position": 300,
-          "spotifyId": "0eAuGrXyGFYwur9ARUe7LJ"
+          "position": 301,
+          "spotifyId": "0bSv2vtkHtIUFD3DF06X8D"
         },
         {
           "title": "NOKIA",
           "artist": "Drake",
           "bpm": 106,
           "explicit": true,
-          "position": 303,
+          "position": 305,
           "spotifyId": "0G39UVgcBxSEczgeePgZan"
-        },
-        {
-          "title": "On My Mama",
-          "artist": "Victoria Monét",
-          "bpm": 77,
-          "explicit": true,
-          "position": 311,
-          "spotifyId": "7DswEZZthZ6piQpL25qGAM"
         },
         {
           "title": "Folded",
@@ -1108,25 +964,25 @@
           "spotifyId": "0bxPRWprUVpQK0UFcddkrA"
         },
         {
+          "title": "Residuals",
+          "artist": "Chris Brown",
+          "bpm": 115,
+          "explicit": false,
+          "position": 314,
+          "spotifyId": "4t4rGgiVX7woTmlnW9SHJ7"
+        },
+        {
           "title": "Love Me",
           "artist": "JMSN",
           "bpm": 81,
           "explicit": false,
-          "position": 317,
+          "position": 315,
           "spotifyId": "2hY9mOKGblxfNFl2GOQKj4"
-        },
-        {
-          "title": "Is It a Crime",
-          "artist": "Mariah the Scientist & Kali Uchis",
-          "bpm": 88,
-          "explicit": true,
-          "position": 320,
-          "spotifyId": "1jTe5liUdnRjbie1luBi6J"
         }
       ]
     },
     "Pop Classics": {
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "songs": [
         {
           "title": "Billie Jean",
@@ -2147,7 +2003,7 @@
       ]
     },
     "Dance Classics": {
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "songs": [
         {
           "title": "One More Time",
@@ -3312,7 +3168,7 @@
       ]
     },
     "Rock Classics": {
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "songs": [
         {
           "title": "Eye of the Tiger",
@@ -4309,7 +4165,7 @@
       ]
     },
     "Country Classics": {
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "songs": [
         {
           "title": "9 to 5",
@@ -5362,7 +5218,7 @@
       ]
     },
     "Hip-Hop/Rap Classics": {
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "songs": [
         {
           "title": "Rapper's Delight",
